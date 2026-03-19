@@ -1,0 +1,3058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CFA Level I — Complete Prep Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f7fc;--white:#fff;--ink:#0d1117;--ink2:#374151;--muted:#6b7280;
+  --border:#e2e6f0;--lav:#eef2ff;--indigo:#4338ca;--violet:#6d28d9;
+  --blue:#2563eb;--green:#16a34a;--amber:#d97706;--red:#dc2626;--teal:#0d9488;
+  --sh:0 2px 14px rgba(67,56,202,.08);--sh2:0 8px 32px rgba(67,56,202,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Bricolage Grotesque',sans-serif;background:var(--bg);color:var(--ink);}
+
+/* ── TOPBAR ── */
+.bar{height:52px;background:var(--white);border-bottom:2px solid var(--border);
+  display:flex;align-items:center;padding:0 20px;gap:8px;position:sticky;top:0;z-index:500;box-shadow:var(--sh);}
+.logo{display:flex;align-items:center;gap:8px;margin-right:16px;}
+.logo-box{width:30px;height:30px;background:linear-gradient(135deg,var(--indigo),var(--violet));
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:900;font-size:0.7rem;}
+.logo-t{font-weight:900;font-size:0.9rem;color:var(--indigo);}
+.logo-pill{font-size:0.6rem;background:var(--lav);color:var(--indigo);padding:2px 7px;
+  border-radius:99px;border:1px solid #c7d2fe;font-weight:800;}
+.nav-btn{padding:6px 13px;border-radius:8px;border:none;font-size:0.75rem;font-weight:700;
+  cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;color:var(--muted);
+  background:transparent;transition:all .14s;display:flex;align-items:center;gap:5px;}
+.nav-btn:hover{background:var(--lav);color:var(--indigo);}
+.nav-btn.active{background:var(--indigo);color:#fff;}
+.bar-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.readiness-chip{background:var(--lav);border:1.5px solid #c7d2fe;border-radius:99px;
+  padding:4px 12px;font-size:0.7rem;font-weight:800;color:var(--indigo);cursor:pointer;}
+
+/* ── PAGES ── */
+.pg{display:none;min-height:calc(100vh - 52px);}
+.pg.on{display:block;}
+.pg.flex-pg{display:none;}
+.pg.flex-pg.on{display:flex;}
+
+/* ═══════════════════════════════════════════
+   COMMAND CENTER
+═══════════════════════════════════════════ */
+.cc{padding:22px;max-width:1080px;margin:0 auto;}
+.cc-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:18px;}
+.cc-card{background:var(--white);border-radius:14px;padding:18px;border:1.5px solid var(--border);box-shadow:var(--sh);}
+.cc-card.w2{grid-column:span 2;}
+.cc-card.w3{grid-column:span 3;}
+.cc-lbl{font-size:0.62rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:4px;}
+.cc-val{font-size:2rem;font-weight:900;color:var(--indigo);line-height:1;}
+.cc-sub{font-size:0.72rem;color:var(--muted);margin-top:3px;}
+.rbar{background:var(--border);border-radius:99px;height:8px;margin:6px 0;}
+.rbar-fill{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--indigo),var(--violet));transition:width .5s;}
+.topic-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
+.tg-item{background:var(--white);border-radius:10px;padding:11px 8px;border:1.5px solid var(--border);
+  text-align:center;cursor:pointer;transition:all .14s;}
+.tg-item:hover{transform:translateY(-2px);box-shadow:var(--sh2);}
+.tg-dot{width:8px;height:8px;border-radius:50%;margin:0 auto 5px;}
+.tg-name{font-size:0.6rem;font-weight:700;color:var(--ink2);margin-bottom:3px;line-height:1.3;}
+.tg-score{font-size:1.1rem;font-weight:900;}
+.tg-bar{background:var(--border);border-radius:99px;height:3px;margin-top:5px;}
+.tg-bar-f{height:3px;border-radius:99px;}
+.plan-item{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:10px;
+  padding:10px 14px;border:1.5px solid var(--border);cursor:pointer;transition:all .14s;margin-bottom:8px;}
+.plan-item:last-child{margin-bottom:0;}
+.plan-item:hover{background:var(--lav);border-color:var(--indigo);}
+.plan-item.done{opacity:.5;}
+.plan-chk{width:20px;height:20px;border-radius:5px;border:2px solid var(--border);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:.7rem;}
+.plan-item.done .plan-chk{background:var(--green);border-color:var(--green);color:#fff;}
+.plan-title{font-weight:700;font-size:.82rem;}
+.plan-meta{font-size:.68rem;color:var(--muted);}
+.p-badge{margin-left:auto;font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:99px;}
+.pb-learn{background:#f0fdf4;color:var(--green);border:1px solid #bbf7d0;}
+.pb-drill{background:var(--lav);color:var(--indigo);border:1px solid #c7d2fe;}
+.pb-mock{background:#fffbeb;color:var(--amber);border:1px solid #fde68a;}
+.pb-weak{background:#fef2f2;color:var(--red);border:1px solid #fca5a5;}
+
+/* ═══════════════════════════════════════════
+   LEARN PAGE (sidebar + content)
+═══════════════════════════════════════════ */
+.learn-shell{display:flex;height:calc(100vh - 52px);}
+.learn-sb{width:268px;min-width:268px;background:var(--white);border-right:2px solid var(--border);
+  overflow-y:auto;display:flex;flex-direction:column;}
+.sb-search-wrap{padding:10px 12px;border-bottom:1px solid var(--border);}
+.sb-inp{width:100%;padding:7px 11px;border-radius:9px;border:1.5px solid var(--border);
+  font-size:0.77rem;font-family:'Bricolage Grotesque',sans-serif;background:var(--bg);outline:none;}
+.sb-inp:focus{border-color:var(--indigo);background:var(--white);}
+.sb-topic{border-bottom:1px solid var(--border);}
+.sb-t-hd{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;
+  font-size:0.78rem;font-weight:700;color:var(--ink2);transition:all .13s;user-select:none;}
+.sb-t-hd:hover,.sb-t-hd.open{background:var(--lav);color:var(--indigo);}
+.sb-tdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.sb-chev{margin-left:auto;font-size:0.55rem;transition:transform .2s;color:var(--muted);}
+.sb-t-hd.open .sb-chev{transform:rotate(90deg);}
+.sb-subs{display:none;}
+.sb-subs.open{display:block;}
+.sb-sub{display:flex;align-items:center;gap:7px;padding:7px 12px 7px 30px;cursor:pointer;
+  font-size:0.74rem;font-weight:500;color:var(--muted);transition:all .12s;border-left:2px solid transparent;}
+.sb-sub:hover{background:#f8f9ff;color:var(--indigo);}
+.sb-sub.active{color:var(--indigo);font-weight:700;background:var(--lav);border-left-color:var(--indigo);}
+.sb-sub.done{color:var(--ink2);}
+.sb-chk{margin-left:auto;font-size:0.65rem;opacity:0;}
+.sb-sub.done .sb-chk{opacity:1;color:var(--green);}
+.sb-prog-bar{width:32px;height:3px;background:var(--border);border-radius:99px;margin-left:4px;}
+.sb-prog-fill{height:3px;border-radius:99px;}
+
+/* Learn content pane */
+.learn-main{flex:1;overflow-y:auto;display:flex;flex-direction:column;}
+.learn-welcome{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:40px 20px;text-align:center;}
+.learn-welcome h2{font-size:1.6rem;font-weight:900;color:var(--indigo);margin-bottom:8px;}
+.learn-welcome p{font-size:0.85rem;color:var(--muted);max-width:480px;line-height:1.7;margin-bottom:24px;}
+.mode-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:620px;width:100%;margin-bottom:28px;}
+.mc-card{background:var(--white);border-radius:14px;padding:20px 16px;border:2px solid var(--border);
+  cursor:pointer;transition:all .16s;text-align:center;}
+.mc-card:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:var(--indigo);}
+.mc-icon{font-size:2rem;margin-bottom:8px;}
+.mc-title{font-weight:800;font-size:0.88rem;color:var(--ink);margin-bottom:3px;}
+.mc-desc{font-size:0.7rem;color:var(--muted);line-height:1.5;}
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;max-width:480px;width:100%;}
+.qg-btn{background:var(--white);border:1.5px solid var(--border);border-radius:9px;
+  padding:9px 12px;cursor:pointer;text-align:left;transition:all .13s;
+  display:flex;align-items:center;gap:7px;}
+.qg-btn:hover{border-color:var(--indigo);background:var(--lav);}
+.qg-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.qg-t{font-size:0.74rem;font-weight:700;}
+.qg-s{font-size:0.62rem;color:var(--muted);}
+
+/* Content header */
+.ch{background:var(--white);border-bottom:2px solid var(--border);padding:16px 24px;
+  position:sticky;top:0;z-index:100;}
+.ch-bc{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:3px;}
+.ch-title{font-size:1.2rem;font-weight:900;color:var(--indigo);}
+.ch-row{display:flex;align-items:center;justify-content:space-between;margin-top:12px;flex-wrap:wrap;gap:8px;}
+.mode-tabs{display:flex;gap:5px;}
+.mt{padding:6px 14px;border-radius:99px;border:2px solid var(--border);font-size:0.74rem;
+  font-weight:700;cursor:pointer;background:var(--white);color:var(--muted);
+  font-family:'Bricolage Grotesque',sans-serif;transition:all .14s;display:flex;align-items:center;gap:5px;}
+.mt:hover{border-color:var(--indigo);color:var(--indigo);}
+.mt.active{background:var(--indigo);color:#fff;border-color:var(--indigo);}
+.ch-badges{display:flex;gap:6px;flex-wrap:wrap;}
+.cbadge{padding:3px 10px;border-radius:99px;font-size:0.65rem;font-weight:800;border:1.5px solid;}
+.cb-topic{background:var(--lav);color:var(--violet);border-color:#c7d2fe;}
+.cb-wt{background:#fffbeb;color:var(--amber);border-color:#fde68a;}
+.cb-done{background:#f0fdf4;color:var(--green);border-color:#bbf7d0;}
+
+/* mode area */
+#mode-area{flex:1;overflow-y:auto;}
+
+/* bottom bar */
+.lbbar{background:var(--white);border-top:2px solid var(--border);padding:12px 24px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.lbb-dots{display:flex;gap:4px;}
+.lbb-dot{width:6px;height:6px;border-radius:50%;background:var(--border);}
+.lbb-dot.done{background:var(--green);}
+
+/* ═══════════════════════════════════════════
+   READ MODE
+═══════════════════════════════════════════ */
+.read-body{padding:24px 36px;max-width:820px;font-family:'Lora',serif;}
+.read-body h3{font-family:'Bricolage Grotesque',sans-serif;font-size:1.1rem;font-weight:800;
+  color:var(--indigo);margin:24px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--lav);}
+.read-body h3:first-child{margin-top:0;}
+.read-body h4{font-family:'Bricolage Grotesque',sans-serif;font-size:.9rem;font-weight:700;
+  color:var(--ink);margin:16px 0 6px;}
+.read-body p{font-size:0.92rem;line-height:1.88;color:var(--ink2);margin-bottom:12px;}
+.read-body ul,.read-body ol{margin:6px 0 12px 20px;}
+.read-body li{font-size:.9rem;line-height:1.75;color:var(--ink2);margin-bottom:5px;}
+.read-body strong{color:var(--indigo);font-weight:700;}
+.fbox{background:linear-gradient(135deg,#eef2ff,#dbeafe);border:2px solid #c7d2fe;
+  border-radius:12px;padding:14px 18px;margin:14px 0;
+  font-family:'Bricolage Grotesque',sans-serif;font-size:.93rem;font-weight:700;color:var(--indigo);}
+.fbox .ft{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;
+  color:var(--muted);margin-bottom:5px;}
+.fbox .fw{margin-top:9px;font-weight:400;font-size:.83rem;color:var(--ink2);
+  font-family:'Lora',serif;border-top:1px solid #c7d2fe;padding-top:8px;}
+.tip-box{background:#fffbeb;border:2px solid #fde68a;border-radius:11px;
+  padding:12px 16px;margin:12px 0;font-size:.84rem;color:#78350f;
+  font-family:'Bricolage Grotesque',sans-serif;}
+.tip-box strong{color:#92400e;font-size:.74rem;display:block;margin-bottom:3px;text-transform:uppercase;}
+.warn-box{background:#fef2f2;border:2px solid #fca5a5;border-radius:11px;
+  padding:12px 16px;margin:12px 0;font-size:.84rem;color:#7f1d1d;
+  font-family:'Bricolage Grotesque',sans-serif;}
+.warn-box strong{color:#991b1b;font-size:.74rem;display:block;margin-bottom:3px;}
+.read-body table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.82rem;}
+.read-body th{background:var(--lav);color:var(--indigo);font-weight:800;padding:8px 12px;
+  border:2px solid #c7d2fe;text-align:left;font-family:'Bricolage Grotesque',sans-serif;}
+.read-body td{padding:7px 12px;border:1.5px solid var(--border);color:var(--ink2);
+  font-family:'Bricolage Grotesque',sans-serif;font-size:.8rem;}
+.read-body tr:nth-child(even) td{background:#fafbff;}
+
+/* ═══════════════════════════════════════════
+   VISUAL MODE
+═══════════════════════════════════════════ */
+.vis-body{padding:18px 24px;}
+.step-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;align-items:center;}
+.step-pill{padding:5px 12px;border-radius:99px;border:1.5px solid var(--border);
+  font-size:.7rem;font-weight:700;cursor:pointer;flex-shrink:0;background:#fafbff;
+  color:var(--muted);transition:all .13s;}
+.step-pill.active{background:var(--indigo);color:#fff;border-color:var(--indigo);}
+.step-pill.done{background:#f0fdf4;color:var(--green);border-color:#bbf7d0;}
+.step-arr{color:var(--border);font-size:.7rem;flex-shrink:0;}
+.vis-stage{background:var(--white);border-radius:16px;border:2px solid var(--border);
+  overflow:hidden;margin-bottom:14px;box-shadow:var(--sh);}
+.vis-stage iframe{width:100%;border:none;min-height:400px;display:block;}
+.vis-insight{display:flex;gap:10px;background:linear-gradient(135deg,var(--lav),#dbeafe);
+  border:2px solid #c7d2fe;border-radius:12px;padding:14px 18px;margin-bottom:12px;}
+.vis-insight-icon{font-size:1.4rem;flex-shrink:0;}
+.vis-insight-body{font-size:.83rem;line-height:1.7;color:#1e3a8a;}
+.vis-insight-body strong{font-family:'Bricolage Grotesque',sans-serif;font-size:.87rem;display:block;margin-bottom:3px;}
+.dot-nav{display:flex;gap:4px;}
+.vdot{width:7px;height:7px;border-radius:50%;background:var(--border);cursor:pointer;transition:all .2s;}
+.vdot.active{background:var(--indigo);transform:scale(1.4);}
+.vdot.done{background:var(--green);}
+.exp-box{background:var(--white);border-radius:12px;padding:16px 20px;border:2px solid var(--border);font-size:.83rem;line-height:1.7;color:var(--ink2);}
+.exp-box strong{font-family:'Bricolage Grotesque',sans-serif;font-size:.88rem;color:var(--indigo);display:block;margin-bottom:6px;}
+
+/* ═══════════════════════════════════════════
+   LISTEN MODE
+═══════════════════════════════════════════ */
+.listen-body{padding:22px 28px;max-width:700px;}
+.audio-card{background:var(--white);border-radius:16px;border:2px solid var(--border);overflow:hidden;margin-bottom:18px;box-shadow:var(--sh);}
+.audio-hd{background:linear-gradient(135deg,var(--indigo),var(--violet));padding:18px 22px;color:#fff;}
+.audio-hd h3{font-size:1rem;font-weight:800;margin-bottom:3px;}
+.audio-hd p{font-size:.74rem;opacity:.8;}
+.audio-player{padding:18px 22px;}
+.script-text{font-family:'Lora',serif;font-size:.88rem;line-height:1.88;color:var(--ink2);
+  max-height:260px;overflow-y:auto;margin-bottom:18px;padding-right:6px;}
+.tts-ctrls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.tts-play{width:48px;height:48px;border-radius:50%;
+  background:linear-gradient(135deg,var(--indigo),var(--violet));
+  border:none;color:#fff;font-size:1.2rem;cursor:pointer;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;transition:all .14s;}
+.tts-play:hover{transform:scale(1.07);}
+.tts-play.playing{background:linear-gradient(135deg,var(--amber),#f97316);}
+.tts-prog-wrap{flex:1;}
+.tts-bg{background:var(--border);border-radius:99px;height:5px;cursor:pointer;margin-bottom:5px;}
+.tts-fill{background:linear-gradient(90deg,var(--indigo),var(--violet));height:5px;border-radius:99px;width:0%;transition:width .2s;}
+.tts-time{display:flex;justify-content:space-between;font-size:.67rem;color:var(--muted);font-weight:700;}
+.spd{padding:3px 9px;border-radius:7px;border:1.5px solid var(--border);font-size:.72rem;
+  font-weight:700;cursor:pointer;background:var(--white);font-family:'Bricolage Grotesque',sans-serif;color:var(--muted);}
+.spd.on{background:var(--lav);color:var(--indigo);border-color:var(--indigo);}
+.seg-list{display:flex;flex-direction:column;gap:7px;margin-top:14px;}
+.seg-btn{display:flex;align-items:center;gap:9px;padding:9px 12px;
+  background:var(--bg);border-radius:9px;border:1.5px solid var(--border);
+  cursor:pointer;transition:all .13s;font-size:.77rem;font-weight:600;color:var(--ink2);}
+.seg-btn:hover{background:var(--lav);border-color:var(--indigo);color:var(--indigo);}
+.seg-btn.playing-seg{background:var(--lav);border-color:var(--indigo);color:var(--indigo);}
+
+/* ═══════════════════════════════════════════
+   DRILL
+═══════════════════════════════════════════ */
+.drill-pg{padding:22px;max-width:860px;margin:0 auto;}
+.drill-hd{background:linear-gradient(135deg,var(--lav),#dbeafe);border-radius:14px;
+  padding:18px 22px;margin-bottom:18px;border:1.5px solid #c7d2fe;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.drill-hd h2{font-size:1.2rem;font-weight:900;color:var(--indigo);}
+.drill-stats{display:flex;gap:18px;}
+.ds-n{font-size:1.3rem;font-weight:900;color:var(--indigo);}
+.ds-l{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
+.ts-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.ts-b{padding:5px 12px;border-radius:99px;border:1.5px solid var(--border);
+  background:var(--white);font-size:.72rem;font-weight:700;cursor:pointer;
+  font-family:'Bricolage Grotesque',sans-serif;color:var(--muted);transition:all .13s;
+  display:flex;align-items:center;gap:4px;}
+.ts-b:hover{border-color:var(--indigo);color:var(--indigo);}
+.ts-b.on{background:var(--indigo);color:#fff;border-color:var(--indigo);}
+.ts-b.weak{border-color:var(--red);color:var(--red);}
+.ts-b.weak.on{background:var(--red);border-color:var(--red);color:#fff;}
+.q-card{background:var(--white);border-radius:16px;padding:26px;border:1.5px solid var(--border);box-shadow:var(--sh);margin-bottom:14px;}
+.q-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:7px;}
+.q-tags{display:flex;gap:5px;flex-wrap:wrap;}
+.qtag{padding:2px 9px;border-radius:99px;font-size:.65rem;font-weight:800;}
+.qt-topic{background:var(--lav);color:var(--violet);}
+.qt-easy{background:#f0fdf4;color:#15803d;}
+.qt-medium{background:#fffbeb;color:#b45309;}
+.qt-hard{background:#fef2f2;color:#b91c1c;}
+.q-timer{font-size:1.1rem;font-weight:900;color:var(--indigo);}
+.q-timer.red{color:var(--red);animation:pulsered .5s ease infinite;}
+@keyframes pulsered{0%,100%{opacity:1}50%{opacity:.5}}
+.q-vig{background:#f8faff;border-radius:9px;padding:12px 15px;font-size:.82rem;
+  line-height:1.7;color:var(--ink2);border:1.5px solid var(--border);
+  margin-bottom:16px;border-left:4px solid var(--indigo);}
+.q-stem{font-size:1rem;font-weight:700;line-height:1.6;margin-bottom:20px;}
+.opts{display:flex;flex-direction:column;gap:9px;}
+.opt{padding:12px 16px;border-radius:11px;border:1.5px solid var(--border);
+  cursor:pointer;font-size:.85rem;line-height:1.45;transition:all .16s;
+  background:#fafbff;display:flex;align-items:flex-start;gap:9px;}
+.opt:hover:not(.locked){border-color:var(--indigo);background:var(--lav);}
+.opt.correct{border-color:var(--green);background:#f0fdf4;color:#14532d;font-weight:600;}
+.opt.wrong{border-color:var(--red);background:#fef2f2;color:#7f1d1d;}
+.opt.locked{cursor:default;}
+.opt-l{min-width:24px;height:24px;border-radius:6px;border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.72rem;flex-shrink:0;transition:all .16s;}
+.opt.correct .opt-l{background:var(--green);border-color:var(--green);color:#fff;}
+.opt.wrong .opt-l{background:var(--red);border-color:var(--red);color:#fff;}
+.opt:hover:not(.locked) .opt-l{background:var(--indigo);border-color:var(--indigo);color:#fff;}
+.exp{margin-top:16px;border-radius:12px;overflow:hidden;border:1.5px solid #c7d2fe;}
+.exp-hd{background:linear-gradient(135deg,var(--indigo),var(--violet));padding:10px 16px;
+  display:flex;gap:7px;align-items:center;}
+.exp-hd span{font-weight:800;font-size:.82rem;color:#fff;}
+.exp-body{padding:16px;background:linear-gradient(135deg,#eef2ff,#dbeafe);
+  font-size:.83rem;line-height:1.75;color:#1e3a8a;}
+.exp-body strong{font-weight:800;}
+.fbrow{display:flex;gap:7px;margin-top:12px;padding-top:12px;border-top:1.5px solid var(--border);flex-wrap:wrap;align-items:center;}
+.fb-lbl{font-size:.68rem;font-weight:700;color:var(--muted);}
+.fbb{padding:4px 12px;border-radius:99px;border:1.5px solid var(--border);font-size:.7rem;font-weight:700;cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;transition:all .13s;}
+.fbb-e{background:#f0fdf4;color:var(--green);border-color:#bbf7d0;}
+.fbb-m{background:#fffbeb;color:var(--amber);border-color:#fde68a;}
+.fbb-h{background:#fef2f2;color:var(--red);border-color:#fca5a5;}
+.fbb-flag{background:#fff7ed;color:#c2410c;border-color:#fed7aa;margin-left:auto;}
+.q-ctrls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.q-prog{display:flex;align-items:center;gap:8px;}
+.q-prog-bg{width:140px;background:var(--border);border-radius:99px;height:5px;}
+.q-prog-fill{height:5px;border-radius:99px;background:linear-gradient(90deg,var(--indigo),var(--violet));transition:width .3s;}
+.ld{text-align:center;padding:50px 20px;}
+.spin{width:40px;height:40px;border:4px solid var(--lav);border-top-color:var(--indigo);
+  border-radius:50%;animation:spin .75s linear infinite;margin:0 auto 14px;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ld p{color:var(--muted);font-size:.82rem;}
+.ld strong{color:var(--indigo);}
+
+/* ═══════════════════════════════════════════
+   MOCK
+═══════════════════════════════════════════ */
+.mock-pg{padding:22px;max-width:860px;margin:0 auto;}
+.mock-setup-card{background:var(--white);border-radius:16px;padding:30px;border:1.5px solid var(--border);box-shadow:var(--sh);max-width:600px;margin:0 auto;}
+.mock-setup-card h2{font-size:1.35rem;font-weight:900;color:var(--indigo);margin-bottom:7px;}
+.mock-setup-card p{font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:22px;}
+.mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+.mc-i{background:var(--bg);border-radius:11px;padding:12px;border:1.5px solid var(--border);}
+.mc-i label{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);display:block;margin-bottom:6px;}
+.mc-sel{width:100%;padding:6px 10px;border-radius:8px;border:1.5px solid var(--border);
+  font-family:'Bricolage Grotesque',sans-serif;font-size:.82rem;background:var(--white);}
+.mock-bar{background:var(--white);border-bottom:2px solid var(--border);
+  padding:9px 22px;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:100;}
+.mock-timer{font-size:1.5rem;font-weight:900;color:var(--indigo);display:flex;align-items:center;gap:7px;}
+.mock-timer.red{color:var(--red);}
+.q-nav-grid{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px;}
+.qn-btn{width:26px;height:26px;border-radius:6px;border:1.5px solid var(--border);
+  font-size:.68rem;font-weight:800;cursor:pointer;transition:all .12s;}
+.results-hero{text-align:center;padding:30px;background:var(--white);border-radius:16px;
+  border:1.5px solid var(--border);margin-bottom:18px;box-shadow:var(--sh2);}
+.res-score{font-size:4.5rem;font-weight:900;line-height:1;}
+.res-grade{font-size:.95rem;font-weight:700;margin-top:4px;}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+.rg-c{background:var(--white);border-radius:12px;padding:14px;border:1.5px solid var(--border);text-align:center;}
+.rg-n{font-size:1.7rem;font-weight:900;}
+.rg-l{font-size:.67rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-top:2px;}
+.tb-row{display:flex;align-items:center;gap:9px;margin-bottom:10px;}
+.tb-row:last-child{margin-bottom:0;}
+.tb-name{min-width:160px;font-size:.77rem;font-weight:700;}
+.tb-bg{flex:1;background:var(--border);border-radius:99px;height:7px;}
+.tb-fg{height:7px;border-radius:99px;transition:width .5s;}
+.tb-pct{min-width:35px;text-align:right;font-size:.75rem;font-weight:800;}
+.tb-st{min-width:55px;text-align:right;font-size:.62rem;font-weight:700;padding:2px 6px;border-radius:99px;}
+.nw{background:#fef2f2;color:var(--red);}
+.ot{background:#f0fdf4;color:var(--green);}
+
+/* ═══════════════════════════════════════════
+   WEAK AREAS
+═══════════════════════════════════════════ */
+.weak-pg{padding:22px;max-width:1000px;margin:0 auto;}
+.weak-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}
+.wk-card{background:var(--white);border-radius:12px;padding:16px;border:1.5px solid var(--border);
+  box-shadow:var(--sh);border-top:4px solid var(--red);}
+.wk-card.mod{border-top-color:var(--amber);}
+.wk-tname{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:3px;}
+.wk-name{font-weight:800;font-size:.87rem;margin-bottom:7px;}
+.wk-score{font-size:1.5rem;font-weight:900;}
+.wk-att{font-size:.68rem;color:var(--muted);margin-bottom:10px;}
+.wk-bbg{background:var(--border);border-radius:99px;height:5px;margin-bottom:7px;}
+.wk-bfg{height:5px;border-radius:99px;transition:width .4s;}
+.wk-gap{font-size:.72rem;color:var(--muted);margin-bottom:11px;}
+.wk-acts{display:flex;gap:7px;}
+.wk-d{padding:4px 11px;border-radius:99px;border:none;font-size:.7rem;font-weight:700;
+  cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;background:var(--lav);color:var(--indigo);transition:all .13s;}
+.wk-d:hover{background:var(--indigo);color:#fff;}
+.wk-l{padding:4px 11px;border-radius:99px;border:1.5px solid var(--border);font-size:.7rem;font-weight:700;
+  cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;background:var(--white);color:var(--muted);transition:all .13s;}
+.wk-l:hover{background:var(--lav);color:var(--indigo);border-color:var(--indigo);}
+
+/* ═══════════════════════════════════════════
+   AI TUTOR
+═══════════════════════════════════════════ */
+.tutor-shell{flex-direction:column;height:calc(100vh - 52px);background:var(--bg);}
+.tutor-topbar{background:var(--white);border-bottom:1.5px solid var(--border);
+  padding:9px 22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.tutor-ctx{background:var(--lav);border:1.5px solid #c7d2fe;border-radius:99px;
+  padding:3px 12px;font-size:.7rem;font-weight:700;color:var(--indigo);}
+.tutor-chips{display:flex;gap:5px;flex-wrap:wrap;padding:7px 22px;
+  background:var(--white);border-bottom:1.5px solid var(--border);}
+.chip{padding:4px 11px;border-radius:99px;border:1.5px solid var(--border);font-size:.7rem;
+  font-weight:600;cursor:pointer;background:#fafbff;color:var(--muted);
+  font-family:'Bricolage Grotesque',sans-serif;transition:all .13s;white-space:nowrap;}
+.chip:hover{background:var(--lav);color:var(--indigo);border-color:var(--indigo);}
+.tutor-msgs{flex:1;overflow-y:auto;padding:18px 22px;display:flex;flex-direction:column;gap:12px;}
+.tmsg{display:flex;gap:9px;max-width:820px;}
+.tmsg.usr{flex-direction:row-reverse;align-self:flex-end;}
+.tmsg.ai{align-self:flex-start;}
+.tav{width:30px;height:30px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;}
+.tmsg.usr .tav{background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;font-size:.6rem;font-family:'Bricolage Grotesque',sans-serif;}
+.tmsg.ai .tav{background:#f0fdf4;}
+.tbub{padding:12px 16px;border-radius:13px;font-size:.84rem;line-height:1.72;border:1.5px solid var(--border);max-width:640px;}
+.tmsg.usr .tbub{background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;border-color:transparent;border-radius:13px 4px 13px 13px;}
+.tmsg.ai .tbub{background:var(--white);border-radius:4px 13px 13px 13px;}
+.tbub h3{font-family:'Bricolage Grotesque',sans-serif;font-size:.88rem;font-weight:900;color:var(--indigo);margin:10px 0 4px;}
+.tbub h3:first-child{margin-top:0;}
+.tbub p{margin-bottom:7px;}
+.tbub p:last-child{margin-bottom:0;}
+.tbub ul,.tbub ol{margin:4px 0 7px 16px;}
+.tbub li{margin-bottom:3px;}
+.tbub strong{color:var(--indigo);font-weight:800;}
+.tmsg.usr .tbub strong{color:#c7d2fe;}
+.tbub .fbox2{background:var(--lav);border:1.5px solid #c7d2fe;border-radius:8px;padding:8px 12px;margin:7px 0;font-weight:700;color:var(--indigo);font-size:.82rem;}
+.tbub .tip2{background:#fffbeb;border:1.5px solid #fde68a;border-radius:8px;padding:8px 12px;margin:7px 0;font-size:.77rem;color:#78350f;}
+.tbub table{width:100%;border-collapse:collapse;margin:7px 0;font-size:.76rem;}
+.tbub th{background:var(--lav);color:var(--indigo);font-weight:700;padding:5px 8px;border:1.5px solid #c7d2fe;}
+.tbub td{padding:4px 8px;border:1.5px solid var(--border);}
+.tbub tr:nth-child(even) td{background:#fafbff;}
+.dots span{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--muted);margin:0 2px;animation:blink 1.2s infinite;}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+.tutor-inp-bar{background:var(--white);border-top:1.5px solid var(--border);
+  padding:11px 22px;display:flex;gap:9px;align-items:flex-end;}
+.tutor-ta{flex:1;border:1.5px solid var(--border);border-radius:11px;padding:10px 14px;
+  font-size:.85rem;font-family:'Bricolage Grotesque',sans-serif;resize:none;
+  min-height:44px;max-height:150px;outline:none;background:var(--bg);line-height:1.5;}
+.tutor-ta:focus{border-color:var(--indigo);background:var(--white);}
+.tutor-send{width:42px;height:42px;border-radius:10px;border:none;
+  background:linear-gradient(135deg,var(--indigo),var(--violet));
+  color:#fff;font-size:.95rem;cursor:pointer;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;transition:opacity .14s;}
+.tutor-send:hover{opacity:.88;}
+.tutor-send:disabled{opacity:.35;cursor:not-allowed;}
+.tutor-empty{text-align:center;padding:50px 20px;}
+.te-icon{font-size:2.8rem;margin-bottom:10px;animation:fl 3s ease-in-out infinite;}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.te h3{font-size:1.05rem;font-weight:900;color:var(--indigo);margin-bottom:5px;}
+.te p{font-size:.8rem;color:var(--muted);max-width:400px;margin:0 auto 18px;line-height:1.6;}
+.eq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;max-width:480px;margin:0 auto;}
+.eq-card{background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:10px;
+  cursor:pointer;text-align:left;transition:all .13s;font-size:.75rem;font-weight:600;color:var(--ink2);}
+.eq-card:hover{border-color:var(--indigo);background:var(--lav);color:var(--indigo);}
+.eq-ic{font-size:1rem;margin-bottom:3px;}
+
+/* shared */
+.btn{padding:8px 18px;border-radius:99px;border:none;font-weight:700;font-size:.78rem;
+  cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;transition:all .13s;
+  display:inline-flex;align-items:center;gap:5px;}
+.btn:active{transform:scale(.97);}
+.btn-pr{background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;}
+.btn-gr{background:linear-gradient(135deg,var(--green),#22c55e);color:#fff;}
+.btn-gh{background:var(--white);color:var(--indigo);border:1.5px solid var(--border);}
+.btn-gh:hover{background:var(--lav);border-color:var(--indigo);}
+.btn:disabled{opacity:.35;cursor:not-allowed;}
+.empty-state{text-align:center;padding:60px 20px;}
+.empty-state .ei{font-size:3rem;margin-bottom:10px;animation:fl 3s ease-in-out infinite;}
+.empty-state h3{font-size:1rem;font-weight:900;color:var(--indigo);margin-bottom:5px;}
+.empty-state p{font-size:.8rem;color:var(--muted);max-width:380px;margin:0 auto 16px;line-height:1.6;}
+@media(max-width:700px){
+  .learn-sb{display:none;}
+  .cc-grid{grid-template-columns:1fr 1fr;}
+  .cc-card.w2,.cc-card.w3{grid-column:span 2;}
+  .topic-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+/* ═══════════════════════════════════════════
+   ONBOARDING MODAL
+═══════════════════════════════════════════ */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,15,30,.55);z-index:1000;
+  display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);}
+.modal-overlay.hidden{display:none;}
+.modal{background:var(--white);border-radius:20px;max-width:520px;width:100%;
+  box-shadow:0 24px 80px rgba(67,56,202,.22);overflow:hidden;}
+.modal-hd{background:linear-gradient(135deg,var(--indigo),var(--violet));
+  padding:28px 28px 22px;color:#fff;}
+.modal-hd h2{font-size:1.4rem;font-weight:900;margin-bottom:5px;}
+.modal-hd p{font-size:.82rem;opacity:.85;line-height:1.5;}
+.modal-body{padding:24px 28px;}
+.ob-step{display:none;}
+.ob-step.active{display:block;}
+.ob-label{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.8px;
+  color:var(--muted);margin-bottom:8px;}
+.ob-inp{width:100%;padding:10px 14px;border-radius:10px;border:2px solid var(--border);
+  font-size:.9rem;font-family:'Bricolage Grotesque',sans-serif;outline:none;margin-bottom:16px;}
+.ob-inp:focus{border-color:var(--indigo);}
+.ob-date-row{display:flex;gap:10px;margin-bottom:16px;}
+.ob-date-inp{flex:1;padding:10px 14px;border-radius:10px;border:2px solid var(--border);
+  font-size:.88rem;font-family:'Bricolage Grotesque',sans-serif;outline:none;}
+.ob-date-inp:focus{border-color:var(--indigo);}
+.level-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;}
+.level-opt{padding:12px;border-radius:12px;border:2px solid var(--border);cursor:pointer;
+  text-align:center;transition:all .14s;}
+.level-opt:hover{border-color:var(--indigo);background:var(--lav);}
+.level-opt.selected{border-color:var(--indigo);background:var(--indigo);color:#fff;}
+.level-opt .lo-icon{font-size:1.5rem;margin-bottom:4px;}
+.level-opt .lo-title{font-weight:800;font-size:.82rem;}
+.level-opt .lo-desc{font-size:.68rem;opacity:.75;margin-top:2px;}
+.goal-opts{display:flex;flex-direction:column;gap:7px;margin-bottom:16px;}
+.goal-opt{padding:10px 14px;border-radius:10px;border:2px solid var(--border);cursor:pointer;
+  display:flex;align-items:center;gap:10px;transition:all .13s;font-size:.82rem;font-weight:600;}
+.goal-opt:hover{border-color:var(--indigo);background:var(--lav);}
+.goal-opt.selected{border-color:var(--indigo);background:var(--lav);color:var(--indigo);}
+.ob-progress{display:flex;gap:6px;margin-bottom:20px;}
+.ob-prog-dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:all .2s;}
+.ob-prog-dot.done{background:var(--green);}
+.ob-prog-dot.current{background:var(--indigo);transform:scale(1.3);}
+.modal-footer{padding:16px 28px 22px;display:flex;justify-content:space-between;align-items:center;}
+
+/* ═══════════════════════════════════════════
+   STUDY TIMER (floating)
+═══════════════════════════════════════════ */
+.study-timer{
+  position:fixed;bottom:24px;right:24px;z-index:200;
+  background:var(--white);border-radius:16px;border:2px solid var(--border);
+  box-shadow:var(--sh2);padding:12px 16px;min-width:160px;
+  transition:all .2s;cursor:pointer;
+}
+.study-timer:hover{box-shadow:0 8px 32px rgba(67,56,202,.18);}
+.st-label{font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:3px;}
+.st-time{font-size:1.6rem;font-weight:900;color:var(--indigo);line-height:1;}
+.st-controls{display:flex;gap:5px;margin-top:7px;}
+.st-btn{padding:3px 10px;border-radius:99px;border:1.5px solid var(--border);font-size:.68rem;
+  font-weight:700;cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;background:var(--white);
+  color:var(--muted);transition:all .12s;}
+.st-btn:hover{background:var(--lav);color:var(--indigo);border-color:var(--indigo);}
+.st-btn.running{background:var(--red);color:#fff;border-color:var(--red);}
+.st-sessions{font-size:.67rem;color:var(--muted);margin-top:5px;}
+
+/* ═══════════════════════════════════════════
+   EXAM COUNTDOWN (topbar)
+═══════════════════════════════════════════ */
+.exam-pill{background:#fff7ed;border:1.5px solid #fed7aa;border-radius:99px;
+  padding:4px 12px;font-size:.7rem;font-weight:800;color:#c2410c;
+  display:flex;align-items:center;gap:5px;cursor:pointer;}
+.exam-pill.no-date{background:var(--lav);border-color:#c7d2fe;color:var(--indigo);}
+
+/* ═══════════════════════════════════════════
+   FLASHCARDS
+═══════════════════════════════════════════ */
+.fc-pg{padding:22px;max-width:860px;margin:0 auto;}
+.fc-controls{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;align-items:center;}
+.fc-topic-sel{padding:7px 12px;border-radius:9px;border:1.5px solid var(--border);
+  font-family:'Bricolage Grotesque',sans-serif;font-size:.82rem;background:var(--white);}
+.fc-deck-info{background:var(--lav);border-radius:99px;padding:4px 14px;font-size:.72rem;
+  font-weight:700;color:var(--indigo);border:1.5px solid #c7d2fe;}
+.fc-scene{perspective:1200px;width:100%;max-width:640px;margin:0 auto 20px;height:320px;}
+.fc-card{width:100%;height:100%;position:relative;transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.4,0,.2,1);cursor:pointer;}
+.fc-card.flipped{transform:rotateY(180deg);}
+.fc-face{position:absolute;inset:0;border-radius:20px;border:2px solid var(--border);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px;text-align:center;backface-visibility:hidden;box-shadow:var(--sh2);}
+.fc-front{background:linear-gradient(135deg,var(--white),#f0f4ff);}
+.fc-back{background:linear-gradient(135deg,#f0fdf4,#dcfce7);transform:rotateY(180deg);}
+.fc-label{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.8px;
+  color:var(--muted);margin-bottom:12px;}
+.fc-q{font-size:1.05rem;font-weight:700;color:var(--ink);line-height:1.55;}
+.fc-a{font-size:.92rem;color:var(--ink2);line-height:1.65;}
+.fc-topic-tag{font-size:.65rem;font-weight:800;padding:3px 10px;border-radius:99px;
+  background:var(--lav);color:var(--indigo);margin-top:14px;}
+.fc-hint{font-size:.72rem;color:var(--muted);margin-top:12px;}
+.fc-rating{display:flex;justify-content:center;gap:10px;margin-bottom:18px;}
+.fc-r-btn{padding:9px 22px;border-radius:99px;border:2px solid var(--border);font-size:.8rem;
+  font-weight:800;cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;transition:all .14s;}
+.fc-r-easy{background:#f0fdf4;color:var(--green);border-color:#bbf7d0;}
+.fc-r-easy:hover{background:var(--green);color:#fff;}
+.fc-r-medium{background:#fffbeb;color:var(--amber);border-color:#fde68a;}
+.fc-r-medium:hover{background:var(--amber);color:#fff;}
+.fc-r-hard{background:#fef2f2;color:var(--red);border-color:#fca5a5;}
+.fc-r-hard:hover{background:var(--red);color:#fff;}
+.fc-progress-row{display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap;}
+.fc-prog-item{text-align:center;}
+.fc-prog-num{font-size:1.2rem;font-weight:900;}
+.fc-prog-lbl{font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+.fc-prog-bar{flex:1;background:var(--border);border-radius:99px;height:7px;}
+.fc-prog-fill{height:7px;border-radius:99px;background:linear-gradient(90deg,var(--indigo),var(--violet));transition:width .3s;}
+.fc-keyboard{font-size:.72rem;color:var(--muted);text-align:center;margin-top:6px;}
+
+/* ═══════════════════════════════════════════
+   FORMULA SHEET
+═══════════════════════════════════════════ */
+.fsheet-pg{padding:22px;max-width:1000px;margin:0 auto;}
+.fsheet-controls{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;align-items:center;}
+.fsheet-inp{padding:8px 14px;border-radius:10px;border:1.5px solid var(--border);flex:1;
+  min-width:200px;font-family:'Bricolage Grotesque',sans-serif;font-size:.82rem;outline:none;}
+.fsheet-inp:focus{border-color:var(--indigo);}
+.fs-topic-btn{padding:5px 12px;border-radius:99px;border:1.5px solid var(--border);
+  font-size:.72rem;font-weight:700;cursor:pointer;background:var(--white);color:var(--muted);
+  font-family:'Bricolage Grotesque',sans-serif;transition:all .13s;}
+.fs-topic-btn:hover{border-color:var(--indigo);color:var(--indigo);}
+.fs-topic-btn.on{background:var(--indigo);color:#fff;border-color:var(--indigo);}
+.fs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;}
+.fs-card{background:var(--white);border-radius:14px;padding:18px;border:1.5px solid var(--border);
+  box-shadow:var(--sh);border-left:4px solid var(--indigo);}
+.fs-card.hidden{display:none;}
+.fs-topic{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.7px;
+  color:var(--muted);margin-bottom:4px;}
+.fs-name{font-weight:800;font-size:.9rem;color:var(--ink);margin-bottom:8px;}
+.fs-formula{background:linear-gradient(135deg,#eef2ff,#dbeafe);border-radius:9px;
+  padding:10px 14px;font-weight:800;color:var(--indigo);font-size:.9rem;margin-bottom:8px;
+  border:1.5px solid #c7d2fe;}
+.fs-vars{font-size:.77rem;color:var(--ink2);line-height:1.65;margin-bottom:8px;}
+.fs-example{background:#f8faff;border-radius:8px;padding:9px 12px;font-size:.76rem;
+  color:var(--ink2);line-height:1.65;border:1px solid var(--border);}
+.fs-example strong{color:var(--indigo);font-weight:700;}
+.fs-star{margin-left:auto;cursor:pointer;font-size:1rem;transition:transform .2s;}
+.fs-star:hover{transform:scale(1.3);}
+
+/* ═══════════════════════════════════════════
+   NOTES / ANNOTATIONS
+═══════════════════════════════════════════ */
+.note-btn{position:fixed;bottom:24px;left:24px;z-index:200;
+  width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--teal),#0891b2);
+  border:none;color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:var(--sh2);
+  display:flex;align-items:center;justify-content:center;transition:all .14s;}
+.note-btn:hover{transform:scale(1.08);}
+.note-panel{position:fixed;bottom:80px;left:24px;z-index:200;
+  background:var(--white);border-radius:16px;border:2px solid var(--border);
+  box-shadow:var(--sh2);width:300px;max-height:400px;overflow:hidden;
+  transition:all .25s;transform-origin:bottom left;}
+.note-panel.closed{transform:scale(0);opacity:0;pointer-events:none;}
+.note-hd{padding:12px 16px;background:linear-gradient(135deg,var(--teal),#0891b2);color:#fff;
+  display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:.85rem;}
+.note-list{max-height:200px;overflow-y:auto;padding:8px;}
+.note-item{padding:8px 10px;border-radius:8px;background:var(--bg);margin-bottom:6px;
+  font-size:.77rem;line-height:1.5;border:1px solid var(--border);}
+.note-item-meta{font-size:.62rem;color:var(--muted);margin-top:3px;}
+.note-inp-row{padding:10px 12px;border-top:1px solid var(--border);display:flex;gap:7px;}
+.note-ta{flex:1;padding:7px 10px;border-radius:9px;border:1.5px solid var(--border);
+  font-size:.78rem;font-family:'Bricolage Grotesque',sans-serif;resize:none;height:60px;outline:none;}
+.note-ta:focus{border-color:var(--teal);}
+.note-save{padding:6px 12px;border-radius:9px;border:none;background:var(--teal);color:#fff;
+  font-size:.72rem;font-weight:700;cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;}
+
+/* ═══════════════════════════════════════════
+   SESSION HISTORY / WRONG REVIEW
+═══════════════════════════════════════════ */
+.hist-pg{padding:22px;max-width:900px;margin:0 auto;}
+.hist-tabs{display:flex;gap:6px;margin-bottom:18px;}
+.hist-tab{padding:7px 16px;border-radius:99px;border:2px solid var(--border);font-size:.78rem;
+  font-weight:700;cursor:pointer;background:var(--white);color:var(--muted);
+  font-family:'Bricolage Grotesque',sans-serif;transition:all .13s;}
+.hist-tab:hover{border-color:var(--indigo);color:var(--indigo);}
+.hist-tab.on{background:var(--indigo);color:#fff;border-color:var(--indigo);}
+.session-card{background:var(--white);border-radius:14px;padding:16px 20px;
+  border:1.5px solid var(--border);box-shadow:var(--sh);margin-bottom:10px;}
+.sess-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.sess-date{font-size:.8rem;font-weight:700;color:var(--ink);}
+.sess-meta{font-size:.74rem;color:var(--muted);}
+.sess-score{font-size:1.1rem;font-weight:900;color:var(--indigo);margin-left:auto;}
+.sess-bar-bg{width:80px;height:6px;background:var(--border);border-radius:99px;}
+.sess-bar-fill{height:6px;border-radius:99px;}
+.wrong-q-card{background:var(--white);border-radius:14px;padding:18px 22px;
+  border:1.5px solid var(--border);border-left:4px solid var(--red);margin-bottom:10px;}
+.wrong-q-stem{font-size:.9rem;font-weight:700;color:var(--ink);margin-bottom:10px;line-height:1.5;}
+.wrong-q-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.wrong-ans-row{display:flex;gap:12px;margin-bottom:10px;font-size:.82rem;}
+.wrong-your{color:var(--red);}
+.wrong-correct{color:var(--green);}
+.wrong-exp{font-size:.8rem;color:var(--ink2);line-height:1.65;background:#fafbff;
+  border-radius:8px;padding:10px 14px;border:1px solid var(--border);}
+.streak-banner{background:linear-gradient(135deg,#fff7ed,#fef3c7);border:2px solid #fde68a;
+  border-radius:14px;padding:14px 20px;margin-bottom:16px;display:flex;align-items:center;gap:14px;}
+.streak-num{font-size:2.2rem;font-weight:900;color:var(--amber);}
+.streak-text{font-size:.85rem;font-weight:700;color:#92400e;}
+.streak-sub{font-size:.72rem;color:#b45309;margin-top:2px;}
+
+/* ═══════════════════════════════════════════
+   PERFORMANCE CHARTS
+═══════════════════════════════════════════ */
+.perf-pg{padding:22px;max-width:1000px;margin:0 auto;}
+.chart-card{background:var(--white);border-radius:16px;padding:20px;border:1.5px solid var(--border);
+  box-shadow:var(--sh);margin-bottom:16px;}
+.chart-title{font-weight:900;font-size:.92rem;color:var(--indigo);margin-bottom:16px;}
+.bar-chart{display:flex;align-items:flex-end;gap:8px;height:160px;padding-bottom:24px;position:relative;}
+.bar-chart::after{content:'';position:absolute;bottom:24px;left:0;right:0;height:1px;background:var(--border);}
+.bc-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;}
+.bc-bar-inner{width:100%;display:flex;align-items:flex-end;height:calc(100% - 20px);}
+.bc-bar-fill{width:100%;border-radius:6px 6px 0 0;transition:height .5s;min-height:4px;position:relative;}
+.bc-bar-label{font-size:.6rem;font-weight:700;color:var(--muted);text-align:center;width:100%;}
+.bc-bar-val{font-size:.65rem;font-weight:800;color:var(--indigo);position:absolute;top:-16px;left:50%;transform:translateX(-50%);white-space:nowrap;}
+.line-chart-svg{width:100%;height:160px;}
+.heat-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:4px;}
+.heat-cell{height:14px;border-radius:2px;background:var(--border);transition:background .3s;}
+.heat-cell.l1{background:#c7d2fe;}
+.heat-cell.l2{background:#818cf8;}
+.heat-cell.l3{background:var(--indigo);}
+.heat-cell.l4{background:var(--violet);}
+.heat-labels{display:flex;justify-content:space-between;font-size:.6rem;color:var(--muted);}
+.radar-svg{display:block;margin:0 auto;}
+.perf-stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
+.ps-card{background:var(--white);border-radius:12px;padding:14px;border:1.5px solid var(--border);text-align:center;}
+.ps-num{font-size:1.6rem;font-weight:900;color:var(--indigo);}
+.ps-lbl{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px;}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="bar">
+  <div class="logo">
+    <div class="logo-box">CFA</div>
+    <div><span class="logo-t">PrepEngine</span><span class="logo-pill">Level I</span></div>
+  </div>
+  <button class="nav-btn active" onclick="goPg('cc')" id="nb-cc">🏠 Command Center</button>
+  <button class="nav-btn" onclick="goPg('learn')" id="nb-learn">📚 Learn</button>
+  <button class="nav-btn" onclick="goPg('drill')" id="nb-drill">⚡ Drill</button>
+  <button class="nav-btn" onclick="goPg('mock')" id="nb-mock">📋 Mock Exam</button>
+  <button class="nav-btn" onclick="goPg('weak')" id="nb-weak">🎯 Weak Areas</button>
+  <button class="nav-btn" onclick="goPg('tutor')" id="nb-tutor">💬 AI Tutor</button>
+  <button class="nav-btn" onclick="goPg('flashcard')" id="nb-flashcard">🃏 Flashcards</button>
+  <button class="nav-btn" onclick="goPg('fsheet')" id="nb-fsheet">📐 Formulas</button>
+  <button class="nav-btn" onclick="goPg('hist')" id="nb-hist">📊 Progress</button>
+  <div class="bar-right">
+    <div class="exam-pill no-date" id="exam-pill" onclick="showExamModal()">📅 Set Exam Date</div>
+    <button onclick="exportData()" style="padding:4px 11px;border-radius:99px;border:1.5px solid var(--border);font-size:.68rem;font-weight:800;cursor:pointer;background:var(--white);color:var(--muted);font-family:inherit;display:flex;align-items:center;gap:4px" title="Export all data & notes">⬇ Export</button>
+    <label style="padding:4px 11px;border-radius:99px;border:1.5px solid var(--border);font-size:.68rem;font-weight:800;cursor:pointer;background:var(--white);color:var(--muted);font-family:inherit;display:flex;align-items:center;gap:4px" title="Import saved data">⬆ Import<input type="file" accept=".json" onchange="importData(event)" style="display:none"></label>
+    <div class="readiness-chip" id="rc-chip" onclick="goPg('cc')">Readiness: 0%</div>
+  </div>
+</div>
+
+<!-- COMMAND CENTER -->
+<div class="pg on" id="pg-cc"><div class="cc">
+  <div class="cc-grid">
+    <div class="cc-card">
+      <div class="cc-lbl">Exam Readiness</div>
+      <div class="cc-val" id="cc-ready">0%</div>
+      <div class="rbar"><div class="rbar-fill" id="cc-rbar" style="width:0%"></div></div>
+      <div class="cc-sub" id="cc-rlabel">Start learning & drilling to build readiness</div>
+    </div>
+    <div class="cc-card">
+      <div class="cc-lbl">Questions Answered</div>
+      <div class="cc-val" id="cc-q">0</div>
+      <div class="cc-sub" id="cc-acc">Accuracy: — · Target ≥70%</div>
+    </div>
+    <div class="cc-card">
+      <div class="cc-lbl">Subtopics Covered</div>
+      <div class="cc-val" id="cc-subs">0/70</div>
+      <div class="cc-sub">Read, watched or listened</div>
+    </div>
+    <div class="cc-card w2">
+      <div class="cc-lbl" style="margin-bottom:10px">📅 Today's Study Plan</div>
+      <div id="cc-plan"></div>
+    </div>
+    <div class="cc-card">
+      <div class="cc-lbl">⚠️ Needs Attention</div>
+      <div id="cc-weak-list" style="margin-top:7px"></div>
+    </div>
+    <div class="cc-card w3">
+      <div class="cc-lbl" style="margin-bottom:10px">📊 Topic Health — click to drill</div>
+      <div class="topic-grid" id="cc-tgrid"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- LEARN -->
+<div class="pg" id="pg-learn">
+  <div class="learn-shell">
+    <!-- sidebar -->
+    <div class="learn-sb">
+      <div class="sb-search-wrap">
+        <input class="sb-inp" id="sb-inp" placeholder="🔍  Search subtopics…" oninput="sbSearch(this.value)">
+      </div>
+      <!-- BULK GENERATE -->
+      <div style="padding:10px 12px;border-bottom:2px solid var(--border);background:#f8f9ff;">
+        <button onclick="bulkGenerateAll()" id="bulk-gen-btn" style="width:100%;padding:9px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;font-weight:800;font-size:.78rem;cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;">
+          ⚡ Generate All 70 Notes
+        </button>
+        <div id="bulk-wrap" style="display:none;margin-top:9px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <span style="font-size:.7rem;font-weight:800;color:var(--muted)" id="bulk-status">Starting…</span>
+            <span style="font-size:.7rem;font-weight:800;color:var(--indigo)" id="bulk-count">0 / 70</span>
+          </div>
+          <div style="background:var(--border);border-radius:99px;height:7px;">
+            <div id="bulk-bar" style="height:7px;border-radius:99px;background:linear-gradient(90deg,var(--indigo),var(--violet));width:0%;transition:width .4s;"></div>
+          </div>
+          <div style="font-size:.67rem;color:var(--muted);margin-top:5px" id="bulk-current">Preparing…</div>
+          <div style="margin-top:7px;display:flex;gap:4px;flex-wrap:wrap" id="bulk-pills"></div>
+          <button onclick="cancelBulk()" style="margin-top:8px;width:100%;padding:5px;border-radius:8px;border:1.5px solid #fca5a5;background:#fef2f2;font-size:.7rem;font-weight:700;cursor:pointer;color:var(--red);font-family:'Bricolage Grotesque',sans-serif;">✕ Stop</button>
+        </div>
+      </div>
+      <div id="sb-list"></div>
+    </div>
+    <!-- main -->
+    <div class="learn-main" id="learn-main">
+      <!-- welcome -->
+      <div class="learn-welcome" id="learn-welcome">
+        <div style="font-size:2.8rem;margin-bottom:10px;animation:fl 3s ease-in-out infinite">📚</div>
+        <h2>Choose How You Learn</h2>
+        <p>Select any subtopic from the left panel. Then pick your mode — detailed notes to read, animated visuals to watch, or AI narration to listen to while you follow along.</p>
+        <div class="mode-cards">
+          <div class="mc-card" onclick="setLearnMode('read')"><div class="mc-icon">📖</div><div class="mc-title">Read</div><div class="mc-desc">Textbook-depth notes with formulas, tables & exam tips</div></div>
+          <div class="mc-card" onclick="setLearnMode('visual')"><div class="mc-icon">🎬</div><div class="mc-title">Watch</div><div class="mc-desc">5-step animated explainers that burn concepts in</div></div>
+          <div class="mc-card" onclick="setLearnMode('listen')"><div class="mc-icon">🎧</div><div class="mc-title">Listen</div><div class="mc-desc">AI narration with word-by-word text highlighting</div></div>
+        </div>
+        <div style="font-weight:800;font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">Quick Start</div>
+        <div class="quick-grid" id="quick-grid"></div>
+      </div>
+      <!-- content view -->
+      <div id="learn-cv" style="display:none;flex-direction:column;flex:1;">
+        <div class="ch">
+          <div class="ch-bc" id="ch-bc"></div>
+          <div class="ch-title" id="ch-title"></div>
+          <div class="ch-row">
+            <div class="mode-tabs">
+              <button class="mt active" id="mt-read" onclick="setLearnMode('read')">📖 Read</button>
+              <button class="mt" id="mt-visual" onclick="setLearnMode('visual')">🎬 Watch</button>
+              <button class="mt" id="mt-listen" onclick="setLearnMode('listen')">🎧 Listen</button>
+            </div>
+            <div class="ch-badges" id="ch-badges"></div>
+          </div>
+        </div>
+        <div id="mode-area" style="flex:1;overflow-y:auto;"></div>
+        <div class="lbbar">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <div class="lbb-dots" id="lbb-dots"></div>
+            <span id="lbb-label" style="font-size:.72rem;font-weight:700;color:var(--muted)"></span>
+          </div>
+          <div style="display:flex;gap:7px;">
+            <button class="btn btn-gh" id="btn-prev" onclick="navSub(-1)">← Prev</button>
+            <button class="btn btn-gr" onclick="markDone()">✓ Mark Complete</button>
+            <button class="btn btn-pr" id="btn-next" onclick="navSub(1)">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DRILL -->
+<div class="pg" id="pg-drill"><div class="drill-pg">
+  <div class="drill-hd">
+    <div><h2>⚡ Drill Mode</h2><div style="font-size:.72rem;color:var(--muted)">AI exam questions · Instant feedback · Spaced repetition</div></div>
+    <div class="drill-stats">
+      <div><div class="ds-n" id="dr-c">0</div><div class="ds-l">Correct</div></div>
+      <div><div class="ds-n" id="dr-t">0</div><div class="ds-l">Attempted</div></div>
+      <div><div class="ds-n" id="dr-a">—</div><div class="ds-l">Accuracy</div></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:9px;margin-bottom:13px;flex-wrap:wrap;align-items:center;">
+    <select id="dr-mode" onchange="resetDrill()" style="padding:6px 11px;border-radius:8px;border:1.5px solid var(--border);font-family:'Bricolage Grotesque',sans-serif;font-size:.8rem;background:var(--white);">
+      <option value="mixed">Mixed Topics</option>
+      <option value="topic">Single Topic</option>
+      <option value="weak">Attack Weak Areas</option>
+      <option value="timed">Timed Sprint (90s)</option>
+    </select>
+    <select id="dr-diff" onchange="resetDrill()" style="padding:6px 11px;border-radius:8px;border:1.5px solid var(--border);font-family:'Bricolage Grotesque',sans-serif;font-size:.8rem;background:var(--white);">
+      <option value="mixed">Mixed Difficulty</option>
+      <option value="easy">Easy</option>
+      <option value="medium">Medium</option>
+      <option value="hard">Hard</option>
+    </select>
+  </div>
+  <div class="ts-row" id="dr-topics"></div>
+  <div id="dr-area"><div class="q-card"><div class="ld"><div class="spin"></div><p>Click <strong>New Question</strong> to begin</p></div></div></div>
+  <div class="q-ctrls" style="margin-top:12px">
+    <div class="q-prog"><div class="q-prog-bg"><div class="q-prog-fill" id="dr-prog" style="width:0%"></div></div><span id="dr-prog-lbl" style="font-size:.7rem;font-weight:700;color:var(--muted)">0 answered</span></div>
+    <div style="display:flex;gap:7px;">
+      <button class="btn btn-gh" onclick="skipQ()">Skip →</button>
+      <button class="btn btn-pr" onclick="loadQ()">⚡ New Question</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- MOCK -->
+<div class="pg" id="pg-mock"><div class="mock-pg" id="mock-content"></div></div>
+
+<!-- WEAK AREAS -->
+<div class="pg" id="pg-weak"><div class="weak-pg">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+    <div><div style="font-size:1.15rem;font-weight:900;color:var(--indigo)">🎯 Weak Area Radar</div>
+      <div style="font-size:.75rem;color:var(--muted);margin-top:2px">Ranked by urgency — drill the ones at the top first</div></div>
+    <button class="btn btn-pr" onclick="drillWeakAll()">⚡ Drill All Weak Areas</button>
+  </div>
+  <div class="weak-grid" id="weak-grid"></div>
+</div></div>
+
+<!-- AI TUTOR -->
+<div class="pg flex-pg" id="pg-tutor">
+  <div class="tutor-shell" style="display:flex;flex-direction:column;flex:1;">
+    <div class="tutor-topbar">
+      <div style="font-weight:900;font-size:.88rem;">💬 CFA AI Tutor</div>
+      <div class="tutor-ctx" id="tutor-ctx">General CFA Level I</div>
+      <div style="font-size:.7rem;color:var(--muted);margin-left:auto">Ask anything — deep explanations, formulas, examples, exam tips</div>
+    </div>
+    <div class="tutor-chips" id="tutor-chips">
+      <div class="chip" onclick="sendChip(this)">Explain Duration simply</div>
+      <div class="chip" onclick="sendChip(this)">CAPM worked example</div>
+      <div class="chip" onclick="sendChip(this)">IFRS vs GAAP key differences</div>
+      <div class="chip" onclick="sendChip(this)">How is YTM calculated?</div>
+      <div class="chip" onclick="sendChip(this)">Put-call parity explained</div>
+      <div class="chip" onclick="sendChip(this)">Ethics Standard III traps</div>
+      <div class="chip" onclick="sendChip(this)">What is convexity?</div>
+      <div class="chip" onclick="sendChip(this)">Gordon Growth Model</div>
+    </div>
+    <div class="tutor-msgs" id="tutor-msgs">
+      <div class="tutor-empty" id="tutor-empty">
+        <div class="te-icon">🎓</div>
+        <div class="te">
+          <h3>Your Personal CFA Tutor</h3>
+          <p>Ask any question. I explain with depth — concepts, formulas, worked numerical examples, comparisons and exam strategy.</p>
+          <div class="eq-grid">
+            <div class="eq-card" onclick="sendChip(this)"><div class="eq-ic">📐</div>Walk me through full bond pricing</div>
+            <div class="eq-card" onclick="sendChip(this)"><div class="eq-ic">🔄</div>Operating vs financial leverage</div>
+            <div class="eq-card" onclick="sendChip(this)"><div class="eq-ic">📊</div>Efficient frontier explained</div>
+            <div class="eq-card" onclick="sendChip(this)"><div class="eq-ic">⚖️</div>Analyse a company using ratios</div>
+            <div class="eq-card" onclick="sendChip(this)"><div class="eq-ic">🧠</div>Top 10 Ethics traps on exam</div>
+            <div class="eq-card" onclick="sendChip(this)"><div class="eq-ic">💡</div>DTA vs DTL with worked example</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tutor-inp-bar">
+      <textarea id="tutor-ta" class="tutor-ta" placeholder="Ask anything about CFA Level I…" rows="1"
+        onkeydown="tutorKey(event)" oninput="tutorResize(this)"></textarea>
+      <button class="tutor-send" id="tutor-send-btn" onclick="tutorSend()">➤</button>
+    </div>
+  </div>
+</div>
+
+<style>@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}</style>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// CURRICULUM
+// ═══════════════════════════════════════════════════════════════
+const CUR=[
+  {name:"Ethics & Professional Standards",short:"Ethics",color:"#ef4444",weight:"15–20%",subs:[
+    {n:"Code of Ethics & Standards Overview",i:"⚖️"},
+    {n:"Standard I – Professionalism",i:"📜"},
+    {n:"Standard II – Integrity of Capital Markets",i:"🏦"},
+    {n:"Standard III – Duties to Clients",i:"🤝"},
+    {n:"Standard IV – Duties to Employers",i:"💼"},
+    {n:"Standard V – Investment Analysis",i:"📊"},
+    {n:"Standard VI – Conflicts of Interest",i:"⚡"},
+    {n:"Standard VII – CFA Member Responsibilities",i:"🎓"},
+    {n:"Global Investment Performance Standards (GIPS)",i:"🌐"},
+  ]},
+  {name:"Quantitative Methods",short:"Quant",color:"#f59e0b",weight:"8–12%",subs:[
+    {n:"Time Value of Money – PV, FV, Annuities",i:"⏰"},
+    {n:"NPV, IRR & Capital Budgeting",i:"📈"},
+    {n:"Statistics – Mean, Variance, Std Dev",i:"📉"},
+    {n:"Probability Concepts & Rules",i:"🎲"},
+    {n:"Probability Distributions",i:"🔔"},
+    {n:"Sampling & Confidence Intervals",i:"🎯"},
+    {n:"Hypothesis Testing",i:"🔬"},
+    {n:"Correlation & Linear Regression",i:"📐"},
+  ]},
+  {name:"Economics",short:"Econ",color:"#10b981",weight:"8–12%",subs:[
+    {n:"Demand & Supply Analysis",i:"🛒"},
+    {n:"Elasticity of Demand & Supply",i:"🔧"},
+    {n:"Cost Curves & Break-Even Analysis",i:"🏭"},
+    {n:"Market Structures",i:"🏪"},
+    {n:"GDP & National Accounts",i:"📊"},
+    {n:"Business Cycles & Indicators",i:"🔄"},
+    {n:"Monetary Policy",i:"💰"},
+    {n:"Fiscal Policy",i:"🏛️"},
+    {n:"Exchange Rates & International Economics",i:"🌍"},
+  ]},
+  {name:"Financial Reporting & Analysis",short:"FRA",color:"#3b82f6",weight:"13–17%",subs:[
+    {n:"Financial Statements Overview",i:"📋"},
+    {n:"Income Statement – Revenue & EPS",i:"💵"},
+    {n:"Balance Sheet – Assets, Liabilities, Equity",i:"⚖️"},
+    {n:"Cash Flow Statement",i:"💧"},
+    {n:"Revenue Recognition (IFRS 15)",i:"✅"},
+    {n:"Inventory – FIFO, LIFO, Weighted Avg",i:"📦"},
+    {n:"Depreciation & Long-Lived Assets",i:"🏗️"},
+    {n:"Income Taxes – DTA & DTL",i:"🧾"},
+    {n:"Financial Ratios",i:"📐"},
+    {n:"Long-Term Liabilities & Leases",i:"🏢"},
+  ]},
+  {name:"Corporate Finance",short:"Corp Fin",color:"#8b5cf6",weight:"8–12%",subs:[
+    {n:"Capital Budgeting – NPV, IRR, Payback",i:"💹"},
+    {n:"Cost of Capital & WACC",i:"⚙️"},
+    {n:"Operating & Financial Leverage",i:"🔩"},
+    {n:"Capital Structure & MM Theorem",i:"🏛️"},
+    {n:"Dividend Policy",i:"💸"},
+    {n:"Working Capital Management",i:"🔄"},
+  ]},
+  {name:"Equity Investments",short:"Equity",color:"#ec4899",weight:"10–12%",subs:[
+    {n:"Equity Market Structure & Order Types",i:"🏦"},
+    {n:"Security Market Indices",i:"📊"},
+    {n:"Dividend Discount Model (DDM/GGM)",i:"🌱"},
+    {n:"Price Multiples – P/E, P/B, EV/EBITDA",i:"🔢"},
+    {n:"Free Cash Flow Valuation (FCFF & FCFE)",i:"💰"},
+    {n:"Industry Analysis & Porter's Five Forces",i:"🔍"},
+    {n:"Company Analysis & Competitive Advantage",i:"🏆"},
+  ]},
+  {name:"Fixed Income",short:"Fixed Inc",color:"#0ea5e9",weight:"10–12%",subs:[
+    {n:"Bond Features, Types & Markets",i:"📄"},
+    {n:"Bond Pricing & Price-Yield Relationship",i:"💲"},
+    {n:"Yield Measures – YTM, Spot Rates",i:"📏"},
+    {n:"Duration – Macaulay & Modified",i:"⏱️"},
+    {n:"Convexity & Price Change",i:"📈"},
+    {n:"Yield Curve Shapes & Theories",i:"〰️"},
+    {n:"Credit Risk & Credit Analysis",i:"⚠️"},
+  ]},
+  {name:"Derivatives",short:"Derivs",color:"#f97316",weight:"5–8%",subs:[
+    {n:"Derivative Markets Overview",i:"🔀"},
+    {n:"Forward Contracts",i:"📬"},
+    {n:"Futures Contracts",i:"📦"},
+    {n:"Options – Call & Put Payoffs",i:"🎯"},
+    {n:"Put-Call Parity",i:"⚖️"},
+    {n:"Interest Rate Swaps",i:"🔄"},
+    {n:"Hedging with Derivatives",i:"🛡️"},
+  ]},
+  {name:"Alternative Investments",short:"Alts",color:"#14b8a6",weight:"5–8%",subs:[
+    {n:"Alternative Investments Overview",i:"🎭"},
+    {n:"Hedge Funds – Strategies & Fees",i:"🦔"},
+    {n:"Private Equity – LBO & Venture Capital",i:"🏗️"},
+    {n:"Real Estate – REITs & Valuation",i:"🏠"},
+    {n:"Commodities & Managed Futures",i:"🌾"},
+  ]},
+  {name:"Portfolio Management",short:"Portfolio",color:"#6366f1",weight:"5–8%",subs:[
+    {n:"Portfolio Risk & Return",i:"📊"},
+    {n:"Correlation, Covariance & Diversification",i:"🔗"},
+    {n:"Efficient Frontier & Min Variance Portfolio",i:"🎯"},
+    {n:"Capital Market Line (CML)",i:"📈"},
+    {n:"CAPM – Beta, SML & Required Return",i:"📐"},
+    {n:"Performance Measures – Sharpe, Treynor, Alpha",i:"🏅"},
+    {n:"Investment Policy Statement (IPS)",i:"📝"},
+  ]},
+];
+
+// ═══════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════
+const S={
+  learnTi:null,learnSi:null,learnMode:'read',
+  openTopics:new Set([0]),
+  completed:new Set(),
+  readCache:{},visCache:{},lisCache:{},
+  visSteps:[],visIdx:0,
+  drillTi:0,drillQ:null,drillAnswered:false,drillLoading:false,
+  drillSess:{c:0,t:0},
+  topicStats:CUR.map(()=>({a:0,c:0})),
+  totalA:0,totalC:0,qCount:0,
+  recentQs:CUR.map(()=>[]),
+  flagged:[],
+  mockState:'setup',mockQs:[],mockAns:[],mockCurr:0,mockTimer:null,mockLeft:0,
+  mockCfg:{count:20,topics:'all'},
+  tutorHist:[],tutorLoading:false,
+  ttsPlaying:false,ttsUtt:null,ttsSpeed:1,
+  curScript:null,
+};
+
+// ═══════════════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════════════
+function goPg(id){
+  document.querySelectorAll('.pg').forEach(p=>{p.classList.remove('on');if(p.classList.contains('flex-pg'))p.style.display='none';});
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  const pg=document.getElementById('pg-'+id);
+  if(pg){
+    if(pg.classList.contains('flex-pg')) pg.style.display='flex';
+    else pg.classList.add('on');
+  }
+  document.getElementById('nb-'+id)?.classList.add('active');
+  if(id==='cc')renderCC();
+  if(id==='drill')renderDrillPage();
+  if(id==='mock')renderMock();
+  if(id==='weak')renderWeak();
+  if(id==='learn'){buildSb();buildQuickGrid();}
+  if(id==='flashcard'){initFCTopicSel();}
+  if(id==='fsheet'){initFormulaSheet();}
+  if(id==='hist'){renderHistPage();}
+  if(S.ttsPlaying&&id!=='learn'){window.speechSynthesis.cancel();S.ttsPlaying=false;}
+  saveState();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// COMMAND CENTER
+// ═══════════════════════════════════════════════════════════════
+function renderCC(){
+  const total=S.totalA, correct=S.totalC;
+  const acc=total?Math.round(correct/total*100):0;
+  const subsDone=S.completed.size;
+  const totalSubs=CUR.reduce((a,t)=>a+t.subs.length,0);
+
+  document.getElementById('cc-q').textContent=total;
+  document.getElementById('cc-acc').textContent=total?`Accuracy: ${acc}% · ${acc>=70?'✅ On track':'⚠️ Below 70% target'}`:'Accuracy: — · Target ≥70%';
+  document.getElementById('cc-subs').textContent=`${subsDone}/${totalSubs}`;
+
+  const topicScores=S.topicStats.map(t=>t.a?Math.round(t.c/t.a*100):null);
+  const attempted=topicScores.filter(s=>s!==null);
+  const readiness=attempted.length?Math.min(100,Math.round(attempted.reduce((a,b)=>a+b,0)/attempted.length*(attempted.length/10))):0;
+  const learnBonus=Math.min(20,Math.round(subsDone/totalSubs*20));
+  const finalR=Math.min(100,readiness+learnBonus);
+
+  document.getElementById('cc-ready').textContent=finalR+'%';
+  document.getElementById('cc-rbar').style.width=finalR+'%';
+  document.getElementById('rc-chip').textContent=`Readiness: ${finalR}%`;
+  document.getElementById('cc-rlabel').textContent=finalR===0?'Start learning & drilling':finalR<40?'🔴 Early stage — keep going':finalR<65?'🟡 Building — cover all topics':finalR<80?'🟢 Good — focus on weak areas':'🏆 Strong — fine-tune & mock';
+
+  // Topic grid
+  document.getElementById('cc-tgrid').innerHTML=CUR.map((t,i)=>{
+    const st=S.topicStats[i];
+    const pct=st.a?Math.round(st.c/st.a*100):null;
+    const subsDoneT=t.subs.filter((_,si)=>S.completed.has(i+'-'+si)).length;
+    const color=pct===null?'#d1d5db':pct>=70?'#16a34a':pct>=50?'#d97706':'#dc2626';
+    return`<div class="tg-item" onclick="drillFromTopic(${i})" title="Drill ${t.name}">
+      <div class="tg-dot" style="background:${t.color}"></div>
+      <div class="tg-name">${t.short}</div>
+      <div class="tg-score" style="color:${color}">${pct!==null?pct+'%':'—'}</div>
+      <div style="font-size:.58rem;color:var(--muted)">${subsDoneT}/${t.subs.length} read</div>
+      <div class="tg-bar"><div class="tg-bar-f" style="width:${pct||0}%;background:${color}"></div></div>
+    </div>`;
+  }).join('');
+
+  // Plan
+  const plans=buildPlan();
+  document.getElementById('cc-plan').innerHTML=plans.map((p,i)=>`
+    <div class="plan-item ${p.done?'done':''}" onclick="execPlan(${i})">
+      <div class="plan-chk">${p.done?'✓':''}</div>
+      <div><div class="plan-title">${p.title}</div><div class="plan-meta">${p.meta}</div></div>
+      <div class="p-badge ${p.cls}">${p.label}</div>
+    </div>`).join('');
+
+  // Weak list
+  const wk=getWeakTopics().slice(0,3);
+  document.getElementById('cc-weak-list').innerHTML=wk.length?wk.map(w=>`
+    <div style="display:flex;align-items:center;gap:7px;cursor:pointer;margin-bottom:7px" onclick="drillFromTopic(${w.i})">
+      <div style="width:7px;height:7px;border-radius:50%;background:${CUR[w.i].color};flex-shrink:0"></div>
+      <span style="font-size:.78rem;font-weight:700">${CUR[w.i].short}</span>
+      <span style="font-size:.72rem;color:var(--red);font-weight:700;margin-left:auto">${w.pct}%</span>
+    </div>`).join(''):
+    `<div style="font-size:.78rem;color:var(--muted)">Drill to identify weak spots 📊</div>`;
+}
+
+function buildPlan(){
+  const wk=getWeakTopics();
+  const plans=[
+    {title:'Start Today: Learn a New Subtopic',meta:'Pick from the Learn tab · Reading, Visuals or Audio',cls:'pb-learn',label:'📚 Learn',done:S.completed.size>0},
+    {title:'Warm-up Drill — 10 Questions',meta:'Mixed topics · ~8 minutes',cls:'pb-drill',label:'⚡ Drill',done:S.totalA>=10},
+  ];
+  if(wk.length>0) plans.push({title:'Attack: '+CUR[wk[0].i].name,meta:'Focus drill on weakest area',cls:'pb-weak',label:'🎯 Weak',done:false,wi:wk[0].i});
+  plans.push({title:'20-Question Mini Mock',meta:'Timed · All topics · Check your level',cls:'pb-mock',label:'📋 Mock',done:false});
+  return plans;
+}
+
+function execPlan(i){
+  const p=buildPlan()[i];
+  if(p.cls==='pb-learn'){goPg('learn');return;}
+  if(p.cls==='pb-mock'){goPg('mock');return;}
+  if(p.cls==='pb-weak'&&p.wi!==undefined){drillFromTopic(p.wi);return;}
+  if(p.cls==='pb-drill'){goPg('drill');return;}
+}
+
+function getWeakTopics(){
+  return S.topicStats.map((t,i)=>({i,pct:t.a?Math.round(t.c/t.a*100):null,a:t.a}))
+    .filter(x=>x.pct!==null&&x.pct<70).sort((a,b)=>a.pct-b.pct);
+}
+
+function drillFromTopic(idx){
+  S.drillTi=idx;
+  goPg('drill');
+  document.getElementById('dr-mode').value='topic';
+  renderDrillPage();
+  loadQ();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LEARN — SIDEBAR
+// ═══════════════════════════════════════════════════════════════
+function buildSb(filter=''){
+  const el=document.getElementById('sb-list');
+  let html='';
+  CUR.forEach((t,ti)=>{
+    const matched=t.subs.filter((s,si)=>filter===''||s.n.toLowerCase().includes(filter.toLowerCase())||t.name.toLowerCase().includes(filter.toLowerCase()));
+    if(filter!==''&&matched.length===0)return;
+    const doneC=t.subs.filter((_,si)=>S.completed.has(ti+'-'+si)).length;
+    const isOpen=S.openTopics.has(ti)||filter!=='';
+    html+=`<div class="sb-topic">
+      <div class="sb-t-hd ${isOpen?'open':''}" onclick="toggleSbTopic(${ti})">
+        <div class="sb-tdot" style="background:${t.color}"></div>
+        <span style="flex:1">${t.name}</span>
+        <div class="sb-prog-bar"><div class="sb-prog-fill" style="width:${Math.round(doneC/t.subs.length*100)}%;background:${t.color}"></div></div>
+        <span class="sb-chev">▶</span>
+      </div>
+      <div class="sb-subs ${isOpen?'open':''}">
+        ${matched.map(s=>{
+          const si=t.subs.indexOf(s);
+          const key=ti+'-'+si;
+          return`<div class="sb-sub ${S.learnTi===ti&&S.learnSi===si?'active':''} ${S.completed.has(key)?'done':''}" onclick="openSub(${ti},${si})">
+            <span style="font-size:.85rem">${s.i}</span><span>${s.n}</span><span class="sb-chk">✓</span>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  });
+  el.innerHTML=html;
+  updateProgChip();
+}
+
+function toggleSbTopic(ti){S.openTopics.has(ti)?S.openTopics.delete(ti):S.openTopics.add(ti);buildSb();}
+function sbSearch(v){buildSb(v);}
+
+function buildQuickGrid(){
+  document.getElementById('quick-grid').innerHTML=CUR.slice(0,8).map((t,ti)=>`
+    <div class="qg-btn" onclick="openSub(${ti},0)">
+      <div class="qg-dot" style="background:${t.color}"></div>
+      <div><div class="qg-t">${t.short}</div><div class="qg-s">${t.subs.length} subtopics</div></div>
+    </div>`).join('');
+}
+
+function updateProgChip(){
+  const total=CUR.reduce((a,t)=>a+t.subs.length,0);
+  // update in learn sidebar implicitly via buildSb
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LEARN — OPEN SUBTOPIC
+// ═══════════════════════════════════════════════════════════════
+function openSub(ti,si){
+  S.learnTi=ti;S.learnSi=si;
+  S.openTopics.add(ti);
+  document.getElementById('learn-welcome').style.display='none';
+  const cv=document.getElementById('learn-cv');
+  cv.style.display='flex';
+  const t=CUR[ti],s=t.subs[si];
+  document.getElementById('ch-bc').textContent=t.name+' › Subtopic '+(si+1)+' of '+t.subs.length;
+  document.getElementById('ch-title').textContent=s.i+'  '+s.n;
+  const key=ti+'-'+si;
+  document.getElementById('ch-badges').innerHTML=`
+    <span class="cbadge cb-topic">${t.short}</span>
+    <span class="cbadge cb-wt">${t.weight}</span>
+    ${S.completed.has(key)?'<span class="cbadge cb-done">✅ Done</span>':''}`;
+  updateLBBar();
+  buildSb();
+  loadLearnMode();
+}
+
+function updateLBBar(){
+  const ti=S.learnTi,si=S.learnSi,t=CUR[ti];
+  document.getElementById('lbb-dots').innerHTML=t.subs.map((_,i)=>
+    `<div class="lbb-dot ${S.completed.has(ti+'-'+i)?'done':''}"></div>`).join('');
+  document.getElementById('lbb-label').textContent=`${si+1} of ${t.subs.length} in ${t.short}`;
+  document.getElementById('btn-prev').disabled=si===0&&ti===0;
+  document.getElementById('btn-next').disabled=si===t.subs.length-1&&ti===CUR.length-1;
+}
+
+function navSub(dir){
+  let ti=S.learnTi,si=S.learnSi;si+=dir;
+  if(si<0){ti--;if(ti<0){ti=0;si=0;}else si=CUR[ti].subs.length-1;}
+  if(si>=CUR[ti].subs.length){ti++;si=0;if(ti>=CUR.length){ti=CUR.length-1;si=CUR[ti].subs.length-1;}}
+  openSub(ti,si);
+}
+
+function markDone(){
+  const key=S.learnTi+'-'+S.learnSi;
+  S.completed.add(key);
+  buildSb();updateLBBar();
+  document.getElementById('ch-badges').innerHTML+=`<span class="cbadge cb-done">✅ Done</span>`;
+  renderCC();
+  setTimeout(()=>navSub(1),500);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LEARN MODE SWITCHING
+// ═══════════════════════════════════════════════════════════════
+function setLearnMode(m){
+  S.learnMode=m;
+  if(S.ttsPlaying){window.speechSynthesis.cancel();S.ttsPlaying=false;}
+  ['read','visual','listen'].forEach(k=>{
+    document.getElementById('mt-'+k)?.classList.toggle('active',k===m);
+  });
+  if(S.learnTi!==null)loadLearnMode();
+}
+
+function loadLearnMode(){
+  if(S.learnMode==='read')loadRead();
+  else if(S.learnMode==='visual')loadVisual();
+  else if(S.learnMode==='listen')loadListen();
+}
+
+// ─────────────────── READ ────────────────────
+async function fetchReadContent(t, s) {
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514', max_tokens: 4000,
+      messages: [{ role: 'user', content: `You are a world-class CFA Level 1 instructor. Write detailed textbook-quality study notes for: "${s.n}" within "${t.name}".
+
+Output ONLY HTML (no outer tags). Use these exact CSS classes:
+- <h3> for major sections
+- <h4> for sub-headings
+- <p> for paragraphs (thorough, explain WHY not just WHAT)
+- <ul><li> or <ol><li> for lists
+- <div class="fbox"><div class="ft">FORMULA NAME</div>FORMULA<div class="fw">Worked Example: step-by-step with real numbers</div></div>
+- <div class="tip-box"><strong>💡 EXAM TIP</strong>text</div>
+- <div class="warn-box"><strong>⚠️ COMMON MISTAKE</strong>text</div>
+- <table> for comparisons
+- <strong> for key terms
+
+MANDATORY SECTIONS (all, in order):
+1. What Is This & Why It Matters
+2. Foundational Concepts & Definitions
+3. The Mechanics — How It Works
+4. All Formulas with Complete Worked Numerical Examples
+5. IFRS vs US GAAP (where applicable — as a table)
+6. Connections to Other CFA Topics
+7. Common Mistakes & How to Avoid Them
+8. Exam Strategy — Tricky Patterns
+9. Quick Recall Summary (bullet top 10 facts)
+
+Be thorough. Students must answer any exam question on this subtopic after reading.` }]
+    })
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const data = await res.json();
+  if (data.error) throw new Error(data.error.message || 'API error');
+  const html = data.content?.find(b => b.type === 'text')?.text;
+  if (!html) throw new Error('Empty response');
+  return html;
+}
+
+async function loadRead(){
+  const ti=S.learnTi,si=S.learnSi,key=ti+'-'+si;
+  const t=CUR[ti],s=t.subs[si];
+  const area=document.getElementById('mode-area');
+  if(S.readCache[key]){area.innerHTML=`<div class="read-body">${S.readCache[key]}</div>`;return;}
+  area.innerHTML=`<div style="padding:40px 20px;text-align:center"><div class="spin"></div><p style="color:var(--muted);margin-top:12px">Writing notes for <strong style="color:var(--indigo)">${s.n}</strong>…</p></div>`;
+  try{
+    const html=await fetchReadContent(t,s);
+    S.readCache[key]=html;
+    area.innerHTML=`<div class="read-body">${html}</div>`;
+    saveState();
+  }catch(e){
+    area.innerHTML=`<div style="padding:40px;text-align:center;color:var(--red)">⚠️ Failed. <button class="btn btn-gh" onclick="loadRead()" style="margin-top:10px">Retry</button></div>`;
+  }
+}
+
+// ─────────────────── VISUAL ──────────────────
+async function loadVisual(){
+  const ti=S.learnTi,si=S.learnSi,key=ti+'-'+si;
+  const t=CUR[ti],s=t.subs[si];
+  const area=document.getElementById('mode-area');
+  if(S.visCache[key]){S.visSteps=S.visCache[key];S.visIdx=0;renderVisStep();return;}
+  area.innerHTML=`<div style="padding:50px 20px;text-align:center"><div class="spin"></div><p style="color:var(--muted);margin-top:12px">Creating 5 animated steps for <strong style="color:var(--indigo)">${s.n}</strong>…</p><p style="font-size:.72rem;color:#94a3b8;margin-top:5px">Takes 20–40 seconds · Auto-playing animations</p></div>`;
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:8000,
+        messages:[{role:'user',content:`You are a master CFA visual educator. Create 5 progressive animated visual steps for: "${s.n}" (topic: ${t.name}).
+
+Each step = a unique self-contained animated HTML page teaching one aspect.
+Progression: 1) Concept Introduction 2) Mechanism/How It Works 3) Formula Visualization 4) Numerical Example 5) Exam Application.
+
+RULES for each HTML:
+- LIGHT background (white or very light — never dark)
+- Auto-playing CSS/JS animations, looping or continuous
+- Clearly teaches the CFA concept — not just decorative
+- Use animated labels, arrows, numbers, bar charts, step reveals, counters
+- Colors: use #4338ca (indigo), #0d9488 (teal), #d97706 (amber), #16a34a (green), #dc2626 (red)
+- Min height 400px, ZERO external dependencies
+- Each must be MEMORABLE — burns the concept in
+
+Return ONLY valid JSON (no markdown, no code fences):
+{"steps":[{"title":"Short title","concept":"One sentence what it teaches","keyInsight":"Most important takeaway","html":"COMPLETE self-contained HTML — light bg — auto-animating","explanation":"3-4 sentences explaining what animation shows and why it matters"}]}`}]})});
+    const data=await res.json();
+    const raw=data.content?.find(b=>b.type==='text')?.text||'';
+    const parsed=JSON.parse(raw.replace(/```json\n?|```\n?/g,'').trim());
+    S.visCache[key]=parsed.steps;
+    S.visSteps=parsed.steps;S.visIdx=0;
+    renderVisStep();
+  }catch(e){area.innerHTML=`<div style="padding:40px;text-align:center;color:var(--red)">⚠️ Failed. <button class="btn btn-gh" onclick="loadVisual()" style="margin-top:10px">Retry</button></div>`;}
+}
+
+function renderVisStep(){
+  const steps=S.visSteps,idx=S.visIdx,step=steps[idx];
+  const area=document.getElementById('mode-area');
+  const pills=steps.map((st,i)=>`<div class="step-pill ${i===idx?'active':i<idx?'done':''}" onclick="goVis(${i})">${i+1}. ${st.title}</div>${i<steps.length-1?'<span class="step-arr">→</span>':''}`).join('');
+  const dots=steps.map((_,i)=>`<div class="vdot ${i===idx?'active':i<idx?'done':''}" onclick="goVis(${i})"></div>`).join('');
+  area.innerHTML=`<div class="vis-body">
+    <div class="step-strip">${pills}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+      <div style="display:flex;gap:7px;">
+        <button class="btn btn-gh" onclick="goVis(${idx-1})" ${idx===0?'disabled':''}>← Prev</button>
+        <button class="btn btn-pr" onclick="goVis(${idx+1})" ${idx===steps.length-1?'disabled':''}>Next →</button>
+        ${idx===steps.length-1?`<button class="btn btn-gr" onclick="markDone()">🎉 Complete!</button>`:''}
+      </div>
+      <div class="dot-nav">${dots}</div>
+    </div>
+    <div class="vis-stage"><iframe id="vis-if" scrolling="no" style="min-height:400px"></iframe></div>
+    <div class="vis-insight"><div class="vis-insight-icon">💡</div><div class="vis-insight-body"><strong>Step ${idx+1} — Key Insight</strong>${step.keyInsight}</div></div>
+    <div class="exp-box"><strong>📖 What This Animation Shows</strong>${step.explanation}</div>
+    <div style="display:flex;gap:7px;margin-top:12px;flex-wrap:wrap;">
+      <button class="btn btn-gh" onclick="regenVis()">🔄 Regenerate</button>
+    </div>
+  </div>`;
+  setTimeout(()=>{
+    const ifr=document.getElementById('vis-if');
+    if(ifr){
+      ifr.srcdoc=step.html;
+      ifr.onload=()=>{try{const h=ifr.contentDocument?.body?.scrollHeight;if(h&&h>400)ifr.style.minHeight=h+20+'px';}catch(e){}};
+    }
+  },50);
+}
+
+function goVis(i){const s=S.visSteps;if(i<0||i>=s.length)return;S.visIdx=i;renderVisStep();}
+
+async function regenVis(){
+  const ti=S.learnTi,si=S.learnSi,t=CUR[ti],s=t.subs[si];
+  const idx=S.visIdx,step=S.visSteps[idx];
+  const ifr=document.getElementById('vis-if');
+  if(ifr)ifr.srcdoc=`<div style="display:flex;align-items:center;justify-content:center;height:400px;font-family:sans-serif;color:#4338ca;font-weight:700">🔄 Regenerating…</div>`;
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:2500,
+        messages:[{role:'user',content:`Create ONE animated HTML visual for "${step.concept}" in CFA Level 1 "${s.n}". Light background, auto-animating, visually striking, teaches concept. No external deps. Return ONLY HTML.`}]})});
+    const data=await res.json();
+    const html=(data.content?.find(b=>b.type==='text')?.text||'').replace(/```html\n?|```\n?/g,'').trim();
+    S.visSteps[idx].html=html;S.visCache[S.learnTi+'-'+S.learnSi]=S.visSteps;
+    if(ifr)ifr.srcdoc=html;
+  }catch(e){if(ifr)ifr.srcdoc=`<div style="color:red;padding:20px">Failed</div>`;}
+}
+
+// ─────────────────── LISTEN ──────────────────
+async function loadListen(){
+  const ti=S.learnTi,si=S.learnSi,key=ti+'-'+si;
+  const t=CUR[ti],s=t.subs[si];
+  const area=document.getElementById('mode-area');
+  if(S.lisCache[key]){renderListen(S.lisCache[key]);return;}
+  area.innerHTML=`<div style="padding:50px 20px;text-align:center"><div class="spin"></div><p style="color:var(--muted);margin-top:12px">Preparing audio script for <strong style="color:var(--indigo)">${s.n}</strong>…</p></div>`;
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:2500,
+        messages:[{role:'user',content:`You are recording a CFA Level 1 audio lesson for: "${s.n}" (${t.name}).
+Write a spoken-word script. Rules: conversational but precise, spell out all formulas in words, use signpost phrases ("Now here's the key point...", "Let me give you an example..."), include a worked numerical example, end with exam tips. No HTML, no markdown, plain text only. Target 400-550 words.
+
+Return ONLY JSON:
+{"title":"audio lesson title","duration":"e.g. 3–4 minutes","sections":[{"heading":"Introduction","text":"..."},{"heading":"Core Concept","text":"..."},{"heading":"Worked Example","text":"..."},{"heading":"Exam Application","text":"..."},{"heading":"Key Takeaways","text":"..."}],"fullScript":"complete plain text script"}`}]})});
+    const data=await res.json();
+    const raw=data.content?.find(b=>b.type==='text')?.text||'';
+    const script=JSON.parse(raw.replace(/```json\n?|```\n?/g,'').trim());
+    S.lisCache[key]=script;
+    renderListen(script);
+  }catch(e){area.innerHTML=`<div style="padding:40px;text-align:center;color:var(--red)">⚠️ Failed. <button class="btn btn-gh" onclick="loadListen()" style="margin-top:10px">Retry</button></div>`;}
+}
+
+function renderListen(sc){
+  S.curScript=sc;
+  S.ttsWords=sc.fullScript.split(/\s+/);
+  const segs=sc.sections.map((s,i)=>`
+    <div class="seg-btn" id="seg-${i}" onclick="playSegment(${i})">
+      <div style="font-size:1rem">${['🎯','📖','🔢','📋','✅'][i]||'▶'}</div>
+      <div><div style="font-weight:700;font-size:.8rem">${s.heading}</div><div style="font-size:.68rem;color:var(--muted)">${Math.ceil(s.text.split(' ').length/2.5)} sec read</div></div>
+      <div style="margin-left:auto;font-size:.68rem;color:var(--muted);font-weight:700">▶ Play</div>
+    </div>`).join('');
+
+  const words=sc.fullScript.split(/\s+/).map((w,i)=>`<span id="tw${i}">${w} </span>`).join('');
+
+  document.getElementById('mode-area').innerHTML=`<div class="listen-body">
+    <div class="audio-card">
+      <div class="audio-hd"><h3>🎧 ${sc.title}</h3><p>Estimated: ${sc.duration} · Press ▶ to begin narration</p></div>
+      <div class="audio-player">
+        <div class="script-text" id="script-disp">${words}</div>
+        <div class="tts-ctrls">
+          <button class="tts-play" id="tts-btn" onclick="toggleTTS()">▶</button>
+          <div class="tts-prog-wrap">
+            <div class="tts-bg" onclick="seekTTS(event,this)"><div class="tts-fill" id="tts-fill"></div></div>
+            <div class="tts-time"><span id="tts-cur">0:00</span><span>${sc.duration}</span></div>
+          </div>
+          <button class="spd on" id="spd1" onclick="setSpd(1,this)">1×</button>
+          <button class="spd" id="spd15" onclick="setSpd(1.5,this)">1.5×</button>
+          <button class="spd" id="spd2" onclick="setSpd(2,this)">2×</button>
+        </div>
+      </div>
+    </div>
+    <div style="font-weight:800;font-size:.75rem;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:9px">Jump to Section</div>
+    <div class="seg-list">${segs}</div>
+    <div style="background:var(--lav);border-radius:11px;padding:12px 16px;margin-top:14px;font-size:.78rem;color:var(--indigo);border:1.5px solid #c7d2fe">
+      💡 <strong>Tip:</strong> Switch to 📖 Read while listening for maximum retention. Use 1.5× once you know the material.
+    </div>
+  </div>`;
+}
+
+function toggleTTS(){
+  if(!S.curScript)return;
+  if(S.ttsPlaying){window.speechSynthesis.cancel();S.ttsPlaying=false;setTTSBtnState(false);}
+  else playTTS(S.curScript.fullScript);
+}
+
+function playTTS(text,startWord=0){
+  window.speechSynthesis.cancel();
+  const utt=new SpeechSynthesisUtterance(text);
+  utt.rate=S.ttsSpeed;utt.lang='en-US';
+  const voices=window.speechSynthesis.getVoices();
+  const v=voices.find(x=>x.name.includes('Google US')||x.name.includes('Samantha')||x.name.includes('Alex'));
+  if(v)utt.voice=v;
+  const totalW=S.ttsWords.length;
+  utt.onboundary=(e)=>{
+    if(e.name==='word'){
+      const charIdx=e.charIndex;
+      const wi=text.substring(0,charIdx).split(/\s+/).length-1+startWord;
+      hlWord(wi);
+      const pct=Math.min(100,Math.round(wi/totalW*100));
+      const fill=document.getElementById('tts-fill');if(fill)fill.style.width=pct+'%';
+      const cur=document.getElementById('tts-cur');
+      if(cur){const s=Math.round(wi/totalW*(totalW*0.42));cur.textContent=Math.floor(s/60)+':'+(s%60).toString().padStart(2,'0');}
+    }
+  };
+  utt.onend=()=>{S.ttsPlaying=false;setTTSBtnState(false);clearHL();const f=document.getElementById('tts-fill');if(f)f.style.width='100%';};
+  window.speechSynthesis.speak(utt);
+  S.ttsUtt=utt;S.ttsPlaying=true;setTTSBtnState(true);
+}
+
+function setTTSBtnState(playing){
+  const btn=document.getElementById('tts-btn');
+  if(btn){btn.textContent=playing?'⏸':'▶';btn.classList.toggle('playing',playing);}
+}
+
+function hlWord(idx){
+  document.querySelectorAll('.script-text span.aw').forEach(el=>{el.classList.remove('aw');el.style.background='';el.style.color='';el.style.borderRadius='';});
+  const el=document.getElementById('tw'+idx);
+  if(el){el.classList.add('aw');el.style.background='#fef3c7';el.style.color='#92400e';el.style.borderRadius='3px';el.scrollIntoView({block:'nearest',behavior:'smooth'});}
+}
+function clearHL(){document.querySelectorAll('.script-text span').forEach(el=>{el.style.background='';el.style.color='';el.classList.remove('aw');});}
+
+function playSegment(i){
+  document.querySelectorAll('.seg-btn').forEach(b=>b.classList.remove('playing-seg'));
+  document.getElementById('seg-'+i)?.classList.add('playing-seg');
+  S.ttsPlaying=false;window.speechSynthesis.cancel();
+  const text=S.curScript.sections[i].text;
+  const startW=S.curScript.sections.slice(0,i).reduce((a,s)=>a+s.text.split(/\s+/).length,0);
+  playTTS(text,startW);
+}
+
+function setSpd(speed,btn){
+  S.ttsSpeed=speed;
+  document.querySelectorAll('.spd').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  if(S.ttsPlaying){window.speechSynthesis.cancel();S.ttsPlaying=false;setTimeout(()=>playTTS(S.curScript.fullScript),80);}
+}
+
+function seekTTS(e,bar){
+  const pct=(e.clientX-bar.getBoundingClientRect().left)/bar.offsetWidth;
+  const wi=Math.floor(pct*S.ttsWords.length);
+  const text=S.ttsWords.slice(wi).join(' ');
+  window.speechSynthesis.cancel();S.ttsPlaying=false;
+  playTTS(text,wi);
+}
+
+window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();
+
+// ═══════════════════════════════════════════════════════════════
+// DRILL
+// ═══════════════════════════════════════════════════════════════
+function renderDrillPage(){
+  const sel=document.getElementById('dr-topics');
+  sel.innerHTML=CUR.map((t,i)=>{
+    const st=S.topicStats[i];
+    const pct=st.a?Math.round(st.c/st.a*100):null;
+    const isWeak=pct!==null&&pct<60;
+    return`<button class="ts-b ${S.drillTi===i?'on':''} ${isWeak&&S.drillTi!==i?'weak':''}" onclick="selDrillTopic(${i})">
+      <span style="width:6px;height:6px;border-radius:50%;background:${S.drillTi===i?'#fff':t.color};display:inline-block;flex-shrink:0"></span>
+      ${t.short}${pct!==null?` <span style="font-size:.6rem;background:rgba(255,255,255,.2);padding:1px 5px;border-radius:99px">${pct}%</span>`:''}
+    </button>`;
+  }).join('');
+  updDrillStats();
+}
+
+function selDrillTopic(i){S.drillTi=i;document.querySelectorAll('.ts-b').forEach((b,idx)=>b.classList.toggle('on',idx===i));loadQ();}
+function resetDrill(){renderDrillPage();loadQ();}
+function skipQ(){if(!S.drillAnswered)loadQ();}
+
+function updDrillStats(){
+  const{c,t}=S.drillSess;
+  document.getElementById('dr-c').textContent=c;
+  document.getElementById('dr-t').textContent=t;
+  document.getElementById('dr-a').textContent=t?Math.round(c/t*100)+'%':'—';
+  const pct=Math.min(100,S.totalA*2);
+  document.getElementById('dr-prog').style.width=pct+'%';
+  document.getElementById('dr-prog-lbl').textContent=S.totalA+' answered';
+}
+
+async function loadQ(){
+  if(S.drillLoading)return;
+  S.drillLoading=true;S.drillAnswered=false;
+  const mode=document.getElementById('dr-mode').value;
+  const diff=document.getElementById('dr-diff').value;
+  let ti=S.drillTi;
+  if(mode==='mixed')ti=Math.floor(Math.random()*CUR.length);
+  if(mode==='weak'){const wk=getWeakTopics();if(wk.length>0)ti=wk[Math.floor(Math.random()*Math.min(3,wk.length))].i;}
+  const topic=CUR[ti];
+  const recent=S.recentQs[ti].slice(-8).join(' | ');
+  const isTimed=mode==='timed';
+  const diffText=diff==='mixed'?'randomly choose easy, medium, or hard':`difficulty: ${diff}`;
+  document.getElementById('dr-area').innerHTML=`<div class="q-card"><div class="ld"><div class="spin"></div><p>Generating <strong>${topic.name}</strong> question…</p></div></div>`;
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1200,
+        messages:[{role:'user',content:`CFA Level 1 exam question writer. Generate ONE exam-quality question for: "${topic.name}". ${diffText}. May include a 2-3 sentence vignette for medium/hard. 4 options A-D, one correct. Detailed explanation 4-6 sentences. Different subtopic from recent: ${recent||'none'}. Test conceptual understanding.
+Respond ONLY with JSON: {"topic":"${topic.name}","difficulty":"easy|medium|hard","vignette":"","question":"...","options":["A. ...","B. ...","C. ...","D. ..."],"correct_index":0,"explanation":"...","concept":"..."}`}]})});
+    const data=await res.json();
+    const q=JSON.parse((data.content?.find(b=>b.type==='text')?.text||'').replace(/```json\n?|```\n?/g,'').trim());
+    S.drillQ={...q,ti};S.qCount++;
+    S.recentQs[ti].push(q.question.slice(0,80));if(S.recentQs[ti].length>20)S.recentQs[ti].shift();
+    renderQ(q,ti,isTimed);
+  }catch(e){document.getElementById('dr-area').innerHTML=`<div class="q-card" style="text-align:center;padding:40px"><div style="color:var(--red);font-weight:800;margin-bottom:8px">⚠️ Failed</div><button class="btn btn-gh" onclick="loadQ()">🔄 Retry</button></div>`;}
+  S.drillLoading=false;
+}
+
+function renderQ(q,ti,timed){
+  const t=CUR[ti];
+  document.getElementById('dr-area').innerHTML=`<div class="q-card" id="aqc">
+    <div class="q-top">
+      <div class="q-tags">
+        <span class="qtag qt-topic">${t.name}</span>
+        <span class="qtag qt-${q.difficulty}">${q.difficulty}</span>
+        <span class="qtag" style="background:#f8faff;color:var(--muted);border:1px solid var(--border)">Q${S.qCount}</span>
+      </div>
+      ${timed?`<div class="q-timer" id="qtimer">⏱ 90</div>`:''}
+    </div>
+    ${q.vignette?`<div class="q-vig"><strong>Scenario:</strong> ${q.vignette}</div>`:''}
+    <div class="q-stem">${q.question}</div>
+    <div class="opts">
+      ${q.options.map((o,i)=>`<div class="opt" id="opt${i}" onclick="answerQ(${i})">
+        <div class="opt-l">${'ABCD'[i]}</div><div>${o.replace(/^[A-D]\.\s*/,'')}</div>
+      </div>`).join('')}
+    </div>
+    <div id="q-exp"></div>
+    <div class="fbrow" id="fbrow" style="display:none">
+      <span class="fb-lbl">How hard?</span>
+      <button class="fbb fbb-e">😊 Easy</button>
+      <button class="fbb fbb-m">🤔 Medium</button>
+      <button class="fbb fbb-h">😤 Hard</button>
+      <button class="fbb fbb-flag" onclick="flagQ()">🚩 Flag</button>
+    </div>
+  </div>`;
+  if(timed)startTimer(90);
+}
+
+let timerInt=null;
+function startTimer(s){
+  if(timerInt)clearInterval(timerInt);
+  let left=s;
+  timerInt=setInterval(()=>{
+    left--;const el=document.getElementById('qtimer');
+    if(el){el.textContent=`⏱ ${left}`;if(left<=15)el.classList.add('red');}
+    if(left<=0){clearInterval(timerInt);if(!S.drillAnswered)answerQ(-1);}
+  },1000);
+}
+
+function answerQ(sel){
+  if(S.drillAnswered||!S.drillQ)return;
+  if(timerInt)clearInterval(timerInt);
+  S.drillAnswered=true;
+  const q=S.drillQ,correct=sel===q.correct_index;
+  S.totalA++;S.drillSess.t++;
+  if(correct){S.totalC++;S.drillSess.c++;S.topicStats[q.ti].c++;}
+  S.topicStats[q.ti].a++;
+  // Track wrong answers inline
+  if(sel!==-1&&!correct){
+    if(!S.wrongAnswers)S.wrongAnswers=[];
+    S.wrongAnswers.unshift({question:q.question,options:q.options,your_answer:sel,correct_index:q.correct_index,explanation:q.explanation,concept:q.concept,topic:CUR[q.ti]?.name||q.topic,date:new Date().toLocaleString()});
+    if(S.wrongAnswers.length>100)S.wrongAnswers.pop();
+  }
+  document.querySelectorAll('.opt').forEach((el,i)=>{
+    el.onclick=null;el.classList.add('locked');
+    if(i===q.correct_index)el.classList.add('correct');
+    else if(i===sel&&!correct)el.classList.add('wrong');
+  });
+  const verb=sel===-1?'⏰ Time Up!':correct?'✅ Correct!':'❌ Incorrect.';
+  document.getElementById('q-exp').innerHTML=`<div class="exp"><div class="exp-hd"><span>${verb} — ${q.concept}</span></div><div class="exp-body">${q.explanation}</div></div>`;
+  document.getElementById('fbrow').style.display='flex';
+  updDrillStats();renderCC();
+  saveState();
+}
+
+function flagQ(){if(S.drillQ){S.flagged.push(S.drillQ);document.querySelector('.fbb-flag').textContent='✅ Flagged';document.querySelector('.fbb-flag').disabled=true;}}
+
+// ═══════════════════════════════════════════════════════════════
+// MOCK
+// ═══════════════════════════════════════════════════════════════
+function renderMock(){
+  if(S.mockState==='setup')renderMockSetup();
+  else if(S.mockState==='running')renderMockRunning();
+  else renderMockResults();
+}
+function renderMockSetup(){
+  document.getElementById('mock-content').innerHTML=`<div class="mock-setup-card">
+    <h2>📋 Mock Exam</h2>
+    <p>Simulate the real CFA exam — timed, scored by topic, with full breakdown at the end.</p>
+    <div class="mc-grid">
+      <div class="mc-i"><label>Questions</label>
+        <select class="mc-sel" id="mc-count"><option value="10">10 (~15 min)</option><option value="20" selected>20 (~30 min)</option><option value="40">40 (~60 min)</option></select></div>
+      <div class="mc-i"><label>Topics</label>
+        <select class="mc-sel" id="mc-topics"><option value="all">All 10 Topics</option><option value="weak">Weak Topics Only</option></select></div>
+    </div>
+    <div style="background:var(--lav);border-radius:11px;padding:12px 16px;margin-bottom:18px;font-size:.8rem;color:var(--indigo);border:1.5px solid #c7d2fe">⏱ <strong>90 seconds per question</strong> · Scored by topic · Gap analysis at end</div>
+    <button class="btn btn-pr" style="width:100%;justify-content:center;padding:13px" onclick="startMock()">🚀 Start Mock Exam</button>
+  </div>`;
+}
+
+async function startMock(){
+  S.mockCfg.count=parseInt(document.getElementById('mc-count').value);
+  S.mockCfg.topics=document.getElementById('mc-topics').value;
+  S.mockState='running';S.mockQs=[];
+  S.mockAns=new Array(S.mockCfg.count).fill(null);S.mockCurr=0;
+  S.mockLeft=S.mockCfg.count*90;
+  document.getElementById('mock-content').innerHTML=`
+    <div class="mock-bar" style="display:flex">
+      <div class="mock-timer" id="mk-timer">⏱ ${fmtTime(S.mockLeft)}</div>
+      <div id="mk-prog" style="font-size:.75rem;font-weight:700;color:var(--muted)">Generating questions…</div>
+      <button class="btn btn-gh" style="margin-left:auto;padding:5px 13px;font-size:.73rem" onclick="submitMock()">Submit</button>
+    </div>
+    <div style="padding:20px;max-width:860px;margin:0 auto" id="mk-q-area">
+      <div class="q-card"><div class="ld"><div class="spin"></div><p>Generating exam questions…<br><strong>~30-60 seconds</strong></p></div></div>
+    </div>`;
+  S.mockTimer=setInterval(()=>{
+    S.mockLeft--;const el=document.getElementById('mk-timer');
+    if(el){el.textContent='⏱ '+fmtTime(S.mockLeft);if(S.mockLeft<=300)el.classList.add('red');}
+    if(S.mockLeft<=0){clearInterval(S.mockTimer);submitMock();}
+  },1000);
+  await genMockQs();
+  renderMockQ(0);
+}
+
+async function genMockQs(){
+  const n=S.mockCfg.count;
+  const wts=[20,10,10,15,10,12,12,7,7,7];
+  const cts=distByWt(wts,n);
+  const promises=[];
+  CUR.forEach((t,ti)=>{for(let i=0;i<cts[ti];i++)promises.push(genOneMockQ(t));});
+  const results=await Promise.allSettled(promises);
+  const qs=results.filter(r=>r.status==='fulfilled'&&r.value).map(r=>r.value);
+  for(let i=qs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qs[i],qs[j]]=[qs[j],qs[i]];}
+  S.mockQs=qs.slice(0,n);S.mockAns=new Array(S.mockQs.length).fill(null);
+}
+
+async function genOneMockQ(t){
+  const diffs=['easy','medium','medium','hard'];
+  const d=diffs[Math.floor(Math.random()*diffs.length)];
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:700,
+        messages:[{role:'user',content:`CFA Level 1 question for "${t.name}", ${d}. Return ONLY JSON: {"topic":"${t.name}","difficulty":"${d}","vignette":"","question":"...","options":["A. ...","B. ...","C. ...","D. ..."],"correct_index":0,"explanation":"...","concept":"..."}`}]})});
+    const data=await res.json();
+    return JSON.parse((data.content?.find(b=>b.type==='text')?.text||'').replace(/```json\n?|```\n?/g,'').trim());
+  }catch(e){return null;}
+}
+
+function distByWt(wts,total){
+  const sum=wts.reduce((a,b)=>a+b,0);
+  const cts=wts.map(w=>Math.round(w/sum*total));
+  const diff=total-cts.reduce((a,b)=>a+b,0);cts[0]+=diff;return cts;
+}
+
+function renderMockRunning(){
+  const qArea=document.getElementById('mk-q-area');
+  if(!qArea)return;
+  renderMockQ(S.mockCurr);
+}
+
+function renderMockQ(idx){
+  S.mockCurr=idx;
+  const q=S.mockQs[idx];if(!q)return;
+  const total=S.mockQs.length,ans=S.mockAns.filter(a=>a!==null).length;
+  const prog=document.getElementById('mk-prog');
+  if(prog)prog.textContent=`Q${idx+1} of ${total} · ${ans} answered`;
+  const nav=S.mockQs.map((_,i)=>`<button class="qn-btn" onclick="jumpMkQ(${i})"
+    style="background:${S.mockAns[i]!==null?'#f0fdf4':i===idx?'var(--lav)':'var(--white)'};border-color:${S.mockAns[i]!==null?'var(--green)':i===idx?'var(--indigo)':'var(--border)'};color:${i===idx?'var(--indigo)':'var(--muted)'}">${i+1}</button>`).join('');
+  const qArea=document.getElementById('mk-q-area');
+  if(!qArea)return;
+  qArea.innerHTML=`<div class="q-nav-grid">${nav}</div>
+    <div class="q-card">
+      <div class="q-top">
+        <div class="q-tags"><span class="qtag qt-topic">${q.topic}</span><span class="qtag qt-${q.difficulty}">${q.difficulty}</span></div>
+        <span style="font-size:.72rem;font-weight:700;color:var(--muted)">Q${idx+1}/${total}</span>
+      </div>
+      ${q.vignette?`<div class="q-vig"><strong>Scenario:</strong> ${q.vignette}</div>`:''}
+      <div class="q-stem">${q.question}</div>
+      <div class="opts">
+        ${q.options.map((o,i)=>{const ch=S.mockAns[idx]===i;return`<div class="opt ${ch?'correct':''}" style="${ch?'border-color:var(--indigo);background:var(--lav)':''}" onclick="mkAnswer(${idx},${i})">
+          <div class="opt-l" style="${ch?'background:var(--indigo);border-color:var(--indigo);color:#fff':''}">${'ABCD'[i]}</div><div>${o.replace(/^[A-D]\.\s*/,'')}</div>
+        </div>`}).join('')}
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:11px;flex-wrap:wrap;gap:7px">
+      <button class="btn btn-gh" onclick="renderMockQ(${idx-1})" ${idx===0?'disabled':''}>← Prev</button>
+      ${idx<total-1?`<button class="btn btn-pr" onclick="renderMockQ(${idx+1})">Next →</button>`:`<button class="btn btn-gr" onclick="submitMock()">Submit Exam ✓</button>`}
+    </div>`;
+}
+
+function jumpMkQ(i){renderMockQ(i);}
+function mkAnswer(qi,oi){S.mockAns[qi]=oi;renderMockQ(qi);}
+
+function submitMock(){
+  clearInterval(S.mockTimer);S.mockState='results';renderMockResults();
+}
+
+function renderMockResults(){
+  const qs=S.mockQs,as=S.mockAns,total=qs.length;
+  const correct=qs.filter((q,i)=>as[i]===q.correct_index).length;
+  const pct=Math.round(correct/total*100);
+  const grade=pct>=70?'✅ PASS':pct>=60?'⚠️ BORDERLINE':'❌ NEEDS WORK';
+  const gc=pct>=70?'var(--green)':pct>=60?'var(--amber)':'var(--red)';
+  const byT={};
+  qs.forEach((q,i)=>{
+    if(!byT[q.topic])byT[q.topic]={c:0,t:0};
+    byT[q.topic].t++;if(as[i]===q.correct_index)byT[q.topic].c++;
+  });
+  document.getElementById('mock-content').innerHTML=`<div style="max-width:760px;margin:0 auto;padding:20px">
+    <div class="results-hero">
+      <div style="font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:5px">MOCK EXAM RESULTS</div>
+      <div class="res-score" style="color:${gc}">${pct}%</div>
+      <div class="res-grade" style="color:${gc}">${grade}</div>
+      <div style="font-size:.8rem;color:var(--muted);margin-top:7px">${correct} correct · ${total-correct} wrong · ${as.filter(a=>a===null).length} skipped</div>
+    </div>
+    <div class="res-grid">
+      <div class="rg-c"><div class="rg-n" style="color:var(--green)">${correct}</div><div class="rg-l">Correct</div></div>
+      <div class="rg-c"><div class="rg-n" style="color:var(--red)">${total-correct}</div><div class="rg-l">Wrong</div></div>
+      <div class="rg-c"><div class="rg-n" style="color:var(--amber)">${as.filter(a=>a===null).length}</div><div class="rg-l">Skipped</div></div>
+    </div>
+    <div style="background:var(--white);border-radius:14px;padding:18px;border:1.5px solid var(--border);margin-bottom:16px">
+      <div style="font-weight:900;font-size:.9rem;margin-bottom:14px">📊 Topic Breakdown</div>
+      ${Object.entries(byT).map(([tn,st])=>{
+        const tp=Math.round(st.c/st.t*100);
+        const tc=CUR.find(x=>x.name===tn)?.color||'#4338ca';
+        return`<div class="tb-row">
+          <div class="tb-name">${tn}</div>
+          <div class="tb-bg"><div class="tb-fg" style="width:${tp}%;background:${tc}"></div></div>
+          <div class="tb-pct">${tp}%</div>
+          <div class="tb-st ${tp>=70?'ot':'nw'}">${tp>=70?'✓ OK':'⚠ Review'}</div>
+        </div>`;
+      }).join('')}
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-pr" onclick="S.mockState='setup';renderMock()">🔄 New Mock</button>
+      <button class="btn btn-gh" onclick="goPg('weak')">🎯 Weak Areas</button>
+      <button class="btn btn-gh" onclick="goPg('drill')">⚡ Drill</button>
+    </div>
+  </div>`;
+  qs.forEach((q,i)=>{
+    const ti=CUR.findIndex(t=>t.name===q.topic);
+    if(ti>=0){S.topicStats[ti].a++;if(as[i]===q.correct_index)S.topicStats[ti].c++;S.totalA++;if(as[i]===q.correct_index)S.totalC++;}
+  });
+}
+
+function fmtTime(s){return Math.floor(s/60)+':'+(s%60).toString().padStart(2,'0');}
+
+// ═══════════════════════════════════════════════════════════════
+// WEAK AREAS
+// ═══════════════════════════════════════════════════════════════
+function renderWeak(){
+  const grid=document.getElementById('weak-grid');
+  const items=S.topicStats.map((t,i)=>({i,t:CUR[i],st:t,pct:t.a?Math.round(t.c/t.a*100):null}))
+    .filter(x=>x.pct!==null).sort((a,b)=>a.pct-b.pct);
+  if(items.length===0){
+    grid.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="ei">🎯</div><h3>No data yet</h3><p>Do some drilling or mock exams — weak areas appear here based on your performance.</p><button class="btn btn-pr" onclick="goPg('drill')">⚡ Start Drilling</button></div>`;
+    return;
+  }
+  grid.innerHTML=items.map(x=>`<div class="wk-card ${x.pct>=50?'mod':''}">
+    <div class="wk-tname">${x.t.weight} exam weight</div>
+    <div class="wk-name">${x.t.name}</div>
+    <div class="wk-score" style="color:${x.pct<50?'var(--red)':'var(--amber)'}">${x.pct}%</div>
+    <div class="wk-att">${x.st.a} attempts · ${x.st.c} correct</div>
+    <div class="wk-bbg"><div class="wk-bfg" style="width:${x.pct}%;background:${x.pct<50?'var(--red)':'var(--amber)'}"></div></div>
+    <div class="wk-gap">Gap to 70% target: ${Math.max(0,70-x.pct)}%</div>
+    <div class="wk-acts">
+      <button class="wk-d" onclick="drillFromTopic(${x.i})">⚡ Drill Now</button>
+      <button class="wk-l" onclick="learnTopic(${x.i})">📚 Learn</button>
+    </div>
+  </div>`).join('');
+}
+
+function drillWeakAll(){
+  document.getElementById('dr-mode').value='weak';
+  goPg('drill');resetDrill();loadQ();
+}
+
+function learnTopic(ti){S.openTopics.add(ti);goPg('learn');openSub(ti,0);}
+
+// ═══════════════════════════════════════════════════════════════
+// AI TUTOR
+// ═══════════════════════════════════════════════════════════════
+function sendChip(el){
+  document.getElementById('tutor-ta').value=el.textContent.trim();
+  tutorSend();
+}
+function tutorKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();tutorSend();}}
+function tutorResize(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,150)+'px';}
+function askAbout(name){
+  document.getElementById('tutor-ta').value=`I'm struggling with "${name}". Give me a complete explanation — concepts, formulas, worked examples and exam tips.`;
+  goPg('tutor');tutorSend();
+}
+
+async function tutorSend(){
+  const ta=document.getElementById('tutor-ta');
+  const q=ta.value.trim();if(!q||S.tutorLoading)return;
+  S.tutorLoading=true;
+  document.getElementById('tutor-send-btn').disabled=true;
+  ta.value='';ta.style.height='auto';
+  document.getElementById('tutor-empty')?.remove();
+  appendMsg('usr',q,false);
+  S.tutorHist.push({role:'user',content:q});
+  const typEl=appendMsg('ai','<div class="dots"><span></span><span></span><span></span></div>',true);
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',max_tokens:3000,
+        system:`You are an elite CFA Level 1 tutor. Explain with exceptional depth and precision.
+Format using HTML (no outer tags): <h3> headings, <p> paragraphs, <ul><li> lists, <div class="fbox2"> for formulas with worked numerical examples, <div class="tip2"> for exam tips, <table> for comparisons. <strong> for key terms. Always give worked numerical examples for any formula. End with an exam tip. Be thorough.`,
+        messages:S.tutorHist.map(m=>({role:m.role,content:m.content}))
+      })});
+    const data=await res.json();
+    const ans=data.content?.find(b=>b.type==='text')?.text||'Sorry, failed.';
+    typEl.remove();appendMsg('ai',ans,true);
+    S.tutorHist.push({role:'assistant',content:ans});
+  }catch(e){typEl.remove();appendMsg('ai','<p>⚠️ Connection error. Please retry.</p>',true);}
+  S.tutorLoading=false;
+  document.getElementById('tutor-send-btn').disabled=false;
+  document.getElementById('tutor-ta').focus();
+}
+
+function appendMsg(role,content,isHtml){
+  const msgs=document.getElementById('tutor-msgs');
+  const av=role==='usr'?'<div class="tav">YOU</div>':'<div class="tav">🎓</div>';
+  const bub=`<div class="tbub">${isHtml?content:'<p>'+esc(content)+'</p>'}</div>`;
+  const d=document.createElement('div');
+  d.className='tmsg '+role;
+  d.innerHTML=role==='usr'?bub+av:av+bub;
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// ═══════════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════════
+renderCC();
+buildSb();
+buildQuickGrid();
+renderDrillPage();
+document.getElementById('mock-content').innerHTML=`<div style="padding:60px 20px;text-align:center"><div class="ei" style="font-size:3rem;margin-bottom:10px">📋</div><h3 style="font-size:1rem;font-weight:900;color:var(--indigo)">Mock Exam</h3><p style="font-size:.82rem;color:var(--muted);margin:8px auto 20px;max-width:380px">Click the Mock Exam tab to configure and start your timed practice test.</p></div>`;
+
+
+// ═══════════════════════════════════════════════════════════════
+// PERSISTENCE — localStorage
+// ═══════════════════════════════════════════════════════════════
+const STORAGE_KEY = 'cfa_prep_v4';
+
+function saveState() {
+  try {
+    const data = {
+      totalA: S.totalA, totalC: S.totalC, qCount: S.qCount,
+      topicStats: S.topicStats, completed: Array.from(S.completed),
+      flagged: S.flagged, drillSess: S.drillSess,
+      wrongAnswers: S.wrongAnswers || [], sessionLog: S.sessionLog || [],
+      userProfile: S.userProfile || {}, examDate: S.examDate || null,
+      notes: S.notes || [], starredFormulas: Array.from(S.starredFormulas || []),
+      fcStats: S.fcStats || {}, timerTotal: S.timerTotal || 0,
+      streak: S.streak || {count:1, lastDate: new Date().toDateString()},
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch(e) {}
+  // Save readCache separately (large — use its own key per topic)
+  saveReadCache();
+}
+
+function saveReadCache() {
+  try {
+    // Save each topic's notes as a separate localStorage key to avoid 5MB limit
+    CUR.forEach((t, ti) => {
+      const topicCache = {};
+      let hasAny = false;
+      t.subs.forEach((s, si) => {
+        const key = ti + '-' + si;
+        if (S.readCache[key]) { topicCache[si] = S.readCache[key]; hasAny = true; }
+      });
+      if (hasAny) {
+        try { localStorage.setItem(STORAGE_KEY + '_notes_' + ti, JSON.stringify(topicCache)); }
+        catch(e) { /* topic too large — skip */ }
+      }
+    });
+  } catch(e) {}
+}
+
+function loadReadCache() {
+  CUR.forEach((t, ti) => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY + '_notes_' + ti);
+      if (!raw) return;
+      const topicCache = JSON.parse(raw);
+      Object.entries(topicCache).forEach(([si, html]) => {
+        S.readCache[ti + '-' + si] = html;
+      });
+    } catch(e) {}
+  });
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    const d = JSON.parse(raw);
+    S.totalA = d.totalA || 0; S.totalC = d.totalC || 0;
+    S.qCount = d.qCount || 0;
+    S.topicStats = d.topicStats || CUR.map(()=>({a:0,c:0}));
+    S.completed = new Set(d.completed || []);
+    S.flagged = d.flagged || []; S.drillSess = d.drillSess || {c:0,t:0};
+    S.wrongAnswers = d.wrongAnswers || []; S.sessionLog = d.sessionLog || [];
+    S.userProfile = d.userProfile || {}; S.examDate = d.examDate || null;
+    S.notes = d.notes || []; S.starredFormulas = new Set(d.starredFormulas || []);
+    S.fcStats = d.fcStats || {}; S.timerTotal = d.timerTotal || 0;
+    S.streak = d.streak || {count:1, lastDate: new Date().toDateString()};
+    return true;
+  } catch(e) { return false; }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ONBOARDING
+// ═══════════════════════════════════════════════════════════════
+let obStep = 1;
+const OB_STEPS = 3;
+let obProfile = { name:'', level:'beginner', goal:60, examDate:null };
+
+function showOnboarding() {
+  document.getElementById('onboard-modal').classList.remove('hidden');
+}
+function hideOnboarding() {
+  document.getElementById('onboard-modal').classList.add('hidden');
+}
+
+function selLevel(el) {
+  document.querySelectorAll('.level-opt').forEach(x=>x.classList.remove('selected'));
+  el.classList.add('selected');
+  obProfile.level = el.dataset.level;
+}
+function selGoal(el) {
+  document.querySelectorAll('.goal-opt').forEach(x=>x.classList.remove('selected'));
+  el.classList.add('selected');
+  obProfile.goal = parseInt(el.dataset.goal);
+}
+
+function obNext() {
+  if (obStep === 1) {
+    obProfile.name = document.getElementById('ob-name').value.trim() || 'Candidate';
+    obProfile.examDate = document.getElementById('ob-date').value || null;
+    if (obProfile.examDate) { S.examDate = obProfile.examDate; updateExamPill(); }
+  }
+  if (obStep < OB_STEPS) {
+    document.getElementById('ob-'+obStep).classList.remove('active');
+    obStep++;
+    document.getElementById('ob-'+obStep).classList.add('active');
+    document.getElementById('ob-back-btn').style.visibility = 'visible';
+    if (obStep === OB_STEPS) document.getElementById('ob-next-btn').textContent = '🚀 Start Studying';
+    updateObDots();
+  } else {
+    S.userProfile = obProfile;
+    saveState();
+    hideOnboarding();
+    renderCC();
+    // Greet
+    if (obProfile.name) {
+      setTimeout(() => showToast(`Welcome, ${obProfile.name}! Let's start with Learn 📚`), 400);
+    }
+  }
+}
+function obBack() {
+  if (obStep > 1) {
+    document.getElementById('ob-'+obStep).classList.remove('active');
+    obStep--;
+    document.getElementById('ob-'+obStep).classList.add('active');
+    if (obStep === 1) document.getElementById('ob-back-btn').style.visibility = 'hidden';
+    document.getElementById('ob-next-btn').textContent = obStep === OB_STEPS ? '🚀 Start Studying' : 'Next →';
+    updateObDots();
+  }
+}
+function updateObDots() {
+  document.querySelectorAll('.ob-prog-dot').forEach((d,i) => {
+    d.classList.remove('current','done');
+    if (i+1 === obStep) d.classList.add('current');
+    else if (i+1 < obStep) d.classList.add('done');
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════
+// EXAM COUNTDOWN
+// ═══════════════════════════════════════════════════════════════
+function showExamModal() {
+  document.getElementById('exam-modal').classList.remove('hidden');
+  if (S.examDate) document.getElementById('exam-date-inp').value = S.examDate;
+}
+function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+function previewDays() {
+  const val = document.getElementById('exam-date-inp').value;
+  const el = document.getElementById('days-preview');
+  if (!val) { el.textContent = ''; return; }
+  const days = Math.ceil((new Date(val) - new Date()) / 86400000);
+  el.textContent = days > 0 ? `📅 ${days} days until your exam` : 'Date must be in the future';
+  el.style.color = days > 0 ? 'var(--indigo)' : 'var(--red)';
+}
+
+function saveExamDate() {
+  const val = document.getElementById('exam-date-inp').value;
+  if (val) { S.examDate = val; saveState(); updateExamPill(); closeModal('exam-modal'); }
+}
+
+function updateExamPill() {
+  const el = document.getElementById('exam-pill');
+  if (!S.examDate) { el.textContent = '📅 Set Exam Date'; el.className = 'exam-pill no-date'; return; }
+  const days = Math.ceil((new Date(S.examDate) - new Date()) / 86400000);
+  if (days <= 0) { el.textContent = '🎯 Exam Day!'; el.className = 'exam-pill'; return; }
+  el.textContent = `📅 ${days}d to exam`;
+  el.className = 'exam-pill';
+  el.style.background = days < 30 ? '#fef2f2' : days < 60 ? '#fff7ed' : '#fff7ed';
+  el.style.color = days < 30 ? '#b91c1c' : '#c2410c';
+  el.style.borderColor = days < 30 ? '#fca5a5' : '#fed7aa';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// STUDY TIMER
+// ═══════════════════════════════════════════════════════════════
+let timerInt2 = null;
+let timerSecs = 0;
+let timerRunning = false;
+let todayMins = 0;
+
+function toggleTimer() {
+  if (timerRunning) {
+    clearInterval(timerInt2); timerRunning = false;
+    document.getElementById('st-toggle-btn').textContent = '▶ Resume';
+    document.getElementById('st-toggle-btn').classList.remove('running');
+    // Log session
+    const mins = Math.round(timerSecs / 60);
+    if (mins > 0) {
+      todayMins += mins;
+      S.timerTotal = (S.timerTotal || 0) + mins;
+      if (!S.sessionLog) S.sessionLog = [];
+      S.sessionLog.push({ date: new Date().toISOString(), mins, topic: S.learnTi !== null ? CUR[S.learnTi]?.name : 'General' });
+      saveState();
+      document.getElementById('st-sessions').textContent = `${todayMins} min today`;
+    }
+  } else {
+    timerInt2 = setInterval(() => {
+      timerSecs++;
+      const m = Math.floor(timerSecs/60), s = timerSecs%60;
+      document.getElementById('st-display').textContent = `${m}:${s.toString().padStart(2,'0')}`;
+    }, 1000);
+    timerRunning = true;
+    document.getElementById('st-toggle-btn').textContent = '⏸ Pause';
+    document.getElementById('st-toggle-btn').classList.add('running');
+  }
+}
+
+function resetTimer() {
+  clearInterval(timerInt2); timerRunning = false; timerSecs = 0;
+  document.getElementById('st-display').textContent = '0:00';
+  document.getElementById('st-toggle-btn').textContent = '▶ Start';
+  document.getElementById('st-toggle-btn').classList.remove('running');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// NOTES
+// ═══════════════════════════════════════════════════════════════
+let notesOpen = false;
+
+function toggleNotes() {
+  notesOpen = !notesOpen;
+  const panel = document.getElementById('note-panel');
+  panel.classList.toggle('closed', !notesOpen);
+  if (notesOpen) renderNoteList();
+}
+
+function saveNote() {
+  const ta = document.getElementById('note-ta');
+  const text = ta.value.trim();
+  if (!text) return;
+  if (!S.notes) S.notes = [];
+  const tag = S.learnTi !== null ? CUR[S.learnTi].name + (S.learnSi !== null ? ' › ' + CUR[S.learnTi].subs[S.learnSi].n : '') : 'General';
+  S.notes.unshift({ text, tag, date: new Date().toLocaleString() });
+  saveState();
+  ta.value = '';
+  renderNoteList();
+  showToast('Note saved! 📝');
+}
+
+function renderNoteList() {
+  const list = document.getElementById('note-list');
+  if (!S.notes || S.notes.length === 0) {
+    list.innerHTML = '<div style="padding:12px;font-size:.78rem;color:var(--muted);text-align:center">No notes yet!</div>';
+    return;
+  }
+  list.innerHTML = S.notes.slice(0,20).map((n,i) => `
+    <div class="note-item">
+      <div>${esc2(n.text)}</div>
+      <div class="note-item-meta">📌 ${esc2(n.tag)} · ${n.date}
+        <span style="cursor:pointer;color:var(--red);margin-left:8px" onclick="deleteNote(${i})">✕</span>
+      </div>
+    </div>`).join('');
+}
+
+function deleteNote(i) { S.notes.splice(i,1); saveState(); renderNoteList(); }
+function esc2(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// ═══════════════════════════════════════════════════════════════
+// WRONG ANSWERS TRACKING (hook into existing answerQ)
+// ═══════════════════════════════════════════════════════════════
+// Wrong answer tracking moved into answerQ directly
+
+// ═══════════════════════════════════════════════════════════════
+// FLASHCARDS
+// ═══════════════════════════════════════════════════════════════
+let fcDeck = [];
+let fcCurrentIdx = 0;
+let fcFlipped = false;
+let fcStats = {}; // card hash -> {seen, easy, hard}
+
+function initFCTopicSel() {
+  const sel = document.getElementById('fc-topic-sel');
+  if (!sel) return;
+  sel.innerHTML = '<option value="all">All Topics</option>' +
+    CUR.map((t,i) => `<option value="${i}">${t.name}</option>`).join('');
+}
+
+async function genFlashcards() {
+  const topicVal = document.getElementById('fc-topic-sel')?.value || 'all';
+  const typeVal = document.getElementById('fc-type-sel')?.value || 'mixed';
+  const area = document.getElementById('fc-area');
+  
+  const topics = topicVal === 'all' ? CUR : [CUR[parseInt(topicVal)]];
+  const topicNames = topics.map(t=>t.name).join(', ');
+  
+  area.innerHTML = `<div style="text-align:center;padding:50px 20px"><div class="spin"></div><p style="color:var(--muted);margin-top:12px">Generating flashcards for <strong style="color:var(--indigo)">${topicNames}</strong>…</p></div>`;
+
+  const typePrompts = {
+    concept: 'conceptual definition and explanation cards',
+    formula: 'formula cards — front: formula name, back: formula + variable definitions + quick example',
+    compare: 'comparison cards — front: "X vs Y?", back: key differences table',
+    mixed: 'a mix of concept, formula, and comparison cards'
+  };
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ model:'claude-sonnet-4-20250514', max_tokens:3000,
+        messages:[{role:'user', content:`Generate 12 CFA Level 1 flashcards for: ${topicNames}.
+Card type: ${typePrompts[typeVal]}.
+Rules: Front = clear question or term. Back = thorough answer with formula/definition/comparison. Exam-focused. Cover different subtopics.
+Return ONLY JSON: {"cards":[{"front":"...","back":"...","topic":"...","difficulty":"easy|medium|hard"}]}`}]})
+    });
+    const data = await res.json();
+    const raw = data.content?.find(b=>b.type==='text')?.text || '';
+    const parsed = JSON.parse(raw.replace(/```json\n?|```\n?/g,'').trim());
+    fcDeck = parsed.cards;
+    fcCurrentIdx = 0; fcFlipped = false;
+    document.getElementById('fc-deck-info').textContent = `${fcDeck.length} cards · ${typeVal}`;
+    renderFCCard();
+  } catch(e) {
+    area.innerHTML = `<div style="text-align:center;padding:40px;color:var(--red)">⚠️ Failed. <button class="btn btn-gh" onclick="genFlashcards()" style="margin-left:10px">Retry</button></div>`;
+  }
+}
+
+function renderFCCard() {
+  if (!fcDeck.length) return;
+  const card = fcDeck[fcCurrentIdx];
+  const total = fcDeck.length;
+  const remaining = total - fcCurrentIdx;
+  const easyCount = fcDeck.filter(c=>c._rated==='easy').length;
+  const hardCount = fcDeck.filter(c=>c._rated==='hard').length;
+
+  document.getElementById('fc-area').innerHTML = `
+    <div class="fc-progress-row">
+      <div class="fc-prog-item"><div class="fc-prog-num" style="color:var(--green)">${easyCount}</div><div class="fc-prog-lbl">Easy</div></div>
+      <div class="fc-prog-item"><div class="fc-prog-num" style="color:var(--amber)">${fcDeck.filter(c=>c._rated==='medium').length}</div><div class="fc-prog-lbl">Medium</div></div>
+      <div class="fc-prog-item"><div class="fc-prog-num" style="color:var(--red)">${hardCount}</div><div class="fc-prog-lbl">Hard</div></div>
+      <div class="fc-prog-bar"><div class="fc-prog-fill" style="width:${Math.round(fcCurrentIdx/total*100)}%"></div></div>
+      <div class="fc-prog-item"><div class="fc-prog-num">${fcCurrentIdx+1}/${total}</div><div class="fc-prog-lbl">Card</div></div>
+    </div>
+    <div class="fc-scene" onclick="flipFC()">
+      <div class="fc-card ${fcFlipped?'flipped':''}" id="fc-card-el">
+        <div class="fc-face fc-front">
+          <div class="fc-label">QUESTION</div>
+          <div class="fc-q">${esc2(card.front)}</div>
+          <div class="fc-topic-tag">${card.topic}</div>
+          <div class="fc-hint" style="margin-top:16px">👆 Click to reveal answer</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-label">ANSWER</div>
+          <div class="fc-a">${card.back.replace(/\n/g,'<br>')}</div>
+          <div class="fc-topic-tag">${card.topic}</div>
+        </div>
+      </div>
+    </div>
+    ${fcFlipped ? `<div class="fc-rating">
+      <button class="fc-r-btn fc-r-easy" onclick="rateFC('easy')">😊 Easy</button>
+      <button class="fc-r-btn fc-r-medium" onclick="rateFC('medium')">🤔 Medium</button>
+      <button class="fc-r-btn fc-r-hard" onclick="rateFC('hard')">😤 Hard — Show Again</button>
+    </div>` : `<div style="text-align:center;margin-bottom:14px;display:flex;gap:8px;justify-content:center">
+      <button class="btn btn-gh" onclick="prevFC()" ${fcCurrentIdx===0?'disabled':''}>← Prev</button>
+      <button class="btn btn-gh" onclick="flipFC()">🔄 Flip Card</button>
+      <button class="btn btn-gh" onclick="nextFC()" ${fcCurrentIdx===total-1?'disabled':''}>Next →</button>
+    </div>`}
+    <div class="fc-keyboard">Keyboard: Space = flip · ← → = navigate · 1/2/3 = rate easy/medium/hard</div>`;
+}
+
+function flipFC() { fcFlipped = !fcFlipped; renderFCCard(); }
+
+function rateFC(rating) {
+  fcDeck[fcCurrentIdx]._rated = rating;
+  // Spaced repetition: hard cards go back into deck 3 cards later
+  if (rating === 'hard' && fcCurrentIdx < fcDeck.length - 1) {
+    const card = {...fcDeck[fcCurrentIdx]};
+    const insertAt = Math.min(fcCurrentIdx + 3, fcDeck.length);
+    fcDeck.splice(insertAt, 0, card);
+  }
+  fcFlipped = false;
+  if (fcCurrentIdx < fcDeck.length - 1) {
+    fcCurrentIdx++;
+    renderFCCard();
+  } else {
+    // Deck complete
+    const easy = fcDeck.filter(c=>c._rated==='easy').length;
+    document.getElementById('fc-area').innerHTML = `
+      <div style="text-align:center;padding:60px 20px">
+        <div style="font-size:3rem;margin-bottom:12px">🎉</div>
+        <h3 style="font-size:1.1rem;font-weight:900;color:var(--indigo);margin-bottom:8px">Deck Complete!</h3>
+        <p style="font-size:.85rem;color:var(--muted);margin-bottom:20px">You rated ${easy} cards as easy · ${fcDeck.filter(c=>c._rated==='hard').length} hard cards need more practice</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-pr" onclick="reviewHardCards()">🔄 Review Hard Cards</button>
+          <button class="btn btn-gh" onclick="genFlashcards()">⚡ New Deck</button>
+          <button class="btn btn-gh" onclick="goPg('drill')">⚡ Drill on This Topic</button>
+        </div>
+      </div>`;
+    saveState();
+  }
+}
+
+function nextFC() { if (fcCurrentIdx < fcDeck.length-1) { fcFlipped=false; fcCurrentIdx++; renderFCCard(); } }
+function prevFC() { if (fcCurrentIdx > 0) { fcFlipped=false; fcCurrentIdx--; renderFCCard(); } }
+
+function reviewHardCards() {
+  const hard = fcDeck.filter(c=>c._rated==='hard');
+  if (!hard.length) { showToast('No hard cards! 🎉'); return; }
+  fcDeck = hard.map(c=>({...c, _rated:undefined}));
+  fcCurrentIdx = 0; fcFlipped = false; renderFCCard();
+}
+
+// FC keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if (document.getElementById('pg-flashcard')?.classList.contains('on')) {
+    if (e.code==='Space') { e.preventDefault(); flipFC(); }
+    if (e.key==='ArrowRight') nextFC();
+    if (e.key==='ArrowLeft') prevFC();
+    if (e.key==='1' && fcFlipped) rateFC('easy');
+    if (e.key==='2' && fcFlipped) rateFC('medium');
+    if (e.key==='3' && fcFlipped) rateFC('hard');
+  }
+});
+
+// ═══════════════════════════════════════════════════════════════
+// FORMULA SHEET
+// ═══════════════════════════════════════════════════════════════
+const FORMULAS = [
+  // QUANT
+  {topic:'Quantitative Methods',name:'Future Value (FV)',formula:'FV = PV × (1 + r)ⁿ',vars:'PV = Present Value, r = interest rate per period, n = number of periods',example:'PV = ₹1,000, r = 8%, n = 5 → FV = 1,000 × (1.08)⁵ = ₹1,469.33',color:'#f59e0b'},
+  {topic:'Quantitative Methods',name:'Present Value (PV)',formula:'PV = FV / (1 + r)ⁿ',vars:'FV = Future Value, r = discount rate, n = periods',example:'FV = ₹1,469.33, r = 8%, n = 5 → PV = 1,469.33 / 1.08⁵ = ₹1,000',color:'#f59e0b'},
+  {topic:'Quantitative Methods',name:'Net Present Value (NPV)',formula:'NPV = Σ [CFt / (1+r)ᵗ] − Initial Investment',vars:'CFt = cash flow at time t, r = discount rate',example:'CF1=₹500, CF2=₹800, r=10%, Invest=₹1,000 → NPV = 500/1.1 + 800/1.21 − 1000 = ₹114.88',color:'#f59e0b'},
+  {topic:'Quantitative Methods',name:'Coefficient of Variation (CV)',formula:'CV = σ / μ',vars:'σ = standard deviation, μ = mean return',example:'σ = 12%, μ = 8% → CV = 12/8 = 1.5 (higher = more risk per unit return)',color:'#f59e0b'},
+  {topic:'Quantitative Methods',name:'Sharpe Ratio',formula:'Sharpe = (Rp − Rf) / σp',vars:'Rp = portfolio return, Rf = risk-free rate, σp = portfolio std dev',example:'Rp=15%, Rf=5%, σp=10% → Sharpe = (15−5)/10 = 1.0',color:'#f59e0b'},
+  // FIXED INCOME
+  {topic:'Fixed Income',name:'Bond Price',formula:'P = Σ [C / (1+r)ᵗ] + FV / (1+r)ⁿ',vars:'C = coupon payment, r = YTM per period, n = periods, FV = face value',example:'5yr bond, 6% coupon, FV=1000, YTM=8% → P = 30×PVIFAnnuity + 1000×PVIF ≈ ₹920.15',color:'#0ea5e9'},
+  {topic:'Fixed Income',name:'Current Yield',formula:'Current Yield = Annual Coupon / Current Price',vars:'Annual Coupon = face value × coupon rate',example:'Bond price=₹950, coupon=₹60 → CY = 60/950 = 6.32%',color:'#0ea5e9'},
+  {topic:'Fixed Income',name:'Modified Duration',formula:'ModDur = Macaulay Duration / (1 + YTM/m)',vars:'m = compounding periods per year',example:'MacD = 4.5yr, YTM = 8% semi-annual → ModDur = 4.5 / 1.04 = 4.33',color:'#0ea5e9'},
+  {topic:'Fixed Income',name:'Price Change Approximation',formula:'ΔP% ≈ −ModDur × Δy + ½ × Convexity × (Δy)²',vars:'Δy = change in yield, ModDur = modified duration',example:'ModDur=5, Conv=40, Δy=+1% → ΔP% ≈ −5×0.01 + 0.5×40×0.0001 = −4.8%',color:'#0ea5e9'},
+  // EQUITY
+  {topic:'Equity Investments',name:'Gordon Growth Model (GGM)',formula:'P₀ = D₁ / (r − g)',vars:'D₁ = next dividend, r = required return, g = constant growth rate',example:'D₁=₹2, r=10%, g=4% → P₀ = 2/(0.10−0.04) = ₹33.33',color:'#ec4899'},
+  {topic:'Equity Investments',name:'Price-to-Earnings (P/E)',formula:'P/E = Price per Share / EPS',vars:'EPS = Earnings Per Share',example:'Share price=₹150, EPS=₹10 → P/E = 15x',color:'#ec4899'},
+  {topic:'Equity Investments',name:'EV/EBITDA',formula:'EV = Market Cap + Debt − Cash; EV/EBITDA = EV / EBITDA',vars:'EV = Enterprise Value, EBITDA = operating earnings before D&A',example:'MktCap=₹500Cr, Debt=₹100Cr, Cash=₹50Cr, EBITDA=₹80Cr → EV/EBITDA = 550/80 = 6.9x',color:'#ec4899'},
+  {topic:'Equity Investments',name:'FCFF',formula:'FCFF = EBIT×(1−t) + D&A − ΔNWC − CapEx',vars:'t = tax rate, ΔNWC = change in net working capital',example:'EBIT=₹200, t=30%, DA=₹50, ΔNWC=₹20, CapEx=₹60 → FCFF = 140+50−20−60 = ₹110',color:'#ec4899'},
+  // CORP FINANCE
+  {topic:'Corporate Finance',name:'WACC',formula:'WACC = (E/V)×Re + (D/V)×Rd×(1−t)',vars:'E = equity, D = debt, V = E+D, Re = cost of equity, Rd = cost of debt, t = tax rate',example:'E=₹600, D=₹400, Re=12%, Rd=8%, t=30% → WACC = 0.6×12 + 0.4×8×0.7 = 9.44%',color:'#8b5cf6'},
+  {topic:'Corporate Finance',name:'Degree of Operating Leverage (DOL)',formula:'DOL = % Change in EBIT / % Change in Sales = Contribution / EBIT',vars:'Contribution = Sales − Variable Costs',example:'Sales=₹1000, VC=₹600, FC=₹200 → EBIT=₹200, Contribution=₹400 → DOL = 400/200 = 2',color:'#8b5cf6'},
+  {topic:'Corporate Finance',name:'Degree of Financial Leverage (DFL)',formula:'DFL = EBIT / (EBIT − Interest)',vars:'Interest = annual interest expense',example:'EBIT=₹200, Interest=₹50 → DFL = 200/150 = 1.33',color:'#8b5cf6'},
+  // PORTFOLIO
+  {topic:'Portfolio Management',name:'CAPM',formula:'E(Ri) = Rf + βi × [E(Rm) − Rf]',vars:'Rf = risk-free rate, βi = beta, E(Rm) = expected market return',example:'Rf=5%, β=1.2, E(Rm)=12% → E(Ri) = 5 + 1.2×7 = 13.4%',color:'#6366f1'},
+  {topic:'Portfolio Management',name:'Portfolio Variance (2 assets)',formula:'σ²p = w₁²σ₁² + w₂²σ₂² + 2w₁w₂σ₁σ₂ρ₁₂',vars:'w = weights, σ = std dev, ρ₁₂ = correlation coefficient',example:'w1=0.6, w2=0.4, σ1=10%, σ2=15%, ρ=0.3 → σ²p = 0.36×100+0.16×225+2×0.6×0.4×10×15×0.3 = 88.2 → σp=9.39%',color:'#6366f1'},
+  {topic:'Portfolio Management',name:'Treynor Ratio',formula:'Treynor = (Rp − Rf) / βp',vars:'βp = portfolio beta',example:'Rp=14%, Rf=5%, β=0.9 → Treynor = 9/0.9 = 10',color:'#6366f1'},
+  {topic:'Portfolio Management',name:"Jensen's Alpha",formula:"α = Rp − [Rf + βp × (Rm − Rf)]",vars:'Rp = actual portfolio return',example:'Rp=16%, Rf=5%, β=1.1, Rm=12% → α = 16 − [5+1.1×7] = 16−12.7 = 3.3%',color:'#6366f1'},
+  // DERIVATIVES
+  {topic:'Derivatives',name:'Put-Call Parity',formula:'C − P = S₀ − PV(X)',vars:'C = call price, P = put price, S₀ = spot price, X = strike, PV(X) = X/(1+r)ᵀ',example:'S₀=₹100, X=₹100, r=5%, T=1yr → PV(X)=95.24 → C−P = 100−95.24 = ₹4.76',color:'#f97316'},
+  {topic:'Derivatives',name:'Forward Price',formula:'F₀ = S₀ × (1+r)ᵀ',vars:'S₀ = spot price, r = risk-free rate, T = time to delivery',example:'S₀=₹1,000, r=6%, T=0.5yr → F₀ = 1,000×1.03 = ₹1,030',color:'#f97316'},
+  // ECON
+  {topic:'Economics',name:'GDP (Expenditure Approach)',formula:'GDP = C + I + G + (X − M)',vars:'C = consumption, I = investment, G = govt spending, X = exports, M = imports',example:'C=₹4,000, I=₹1,000, G=₹800, X=₹500, M=₹600 → GDP = ₹5,700',color:'#10b981'},
+  {topic:'Economics',name:'Money Multiplier',formula:'Money Multiplier = 1 / Reserve Requirement',vars:'Reserve Requirement = fraction of deposits banks must hold',example:'Reserve req = 10% → Multiplier = 1/0.10 = 10',color:'#10b981'},
+  // FRA
+  {topic:'Financial Reporting & Analysis',name:'Current Ratio',formula:'Current Ratio = Current Assets / Current Liabilities',vars:'Current Assets include cash, receivables, inventory',example:'CA=₹500, CL=₹250 → CR = 500/250 = 2.0',color:'#3b82f6'},
+  {topic:'Financial Reporting & Analysis',name:'ROE (DuPont)',formula:'ROE = Net Profit Margin × Asset Turnover × Equity Multiplier',vars:'= (Net Income/Sales) × (Sales/Assets) × (Assets/Equity)',example:'NPM=10%, AT=1.5, EM=2.0 → ROE = 10%×1.5×2.0 = 30%',color:'#3b82f6'},
+  {topic:'Financial Reporting & Analysis',name:'Days Sales Outstanding (DSO)',formula:'DSO = (Receivables / Revenue) × 365',vars:'Also = Receivables Turnover⁻¹ × 365',example:'Receivables=₹200, Revenue=₹1,460 → DSO = 200/1460×365 = 50 days',color:'#3b82f6'},
+  {topic:'Financial Reporting & Analysis',name:'Interest Coverage Ratio',formula:'ICR = EBIT / Interest Expense',vars:'EBIT = Earnings Before Interest & Tax',example:'EBIT=₹400, Interest=₹80 → ICR = 5.0× (higher = safer)',color:'#3b82f6'},
+];
+
+let fsActiveTopics = new Set();
+let fsStarred = new Set();
+
+function initFormulaSheet() {
+  const btns = document.getElementById('fs-topic-btns');
+  if (!btns) return;
+  const topics = [...new Set(FORMULAS.map(f=>f.topic))];
+  btns.innerHTML = topics.map(t => `<button class="fs-topic-btn" onclick="toggleFSTopic('${t}',this)">${CUR.find(c=>c.name===t)?.short||t}</button>`).join('');
+  renderFormulas();
+}
+
+function toggleFSTopic(name, btn) {
+  if (fsActiveTopics.has(name)) { fsActiveTopics.delete(name); btn.classList.remove('on'); }
+  else { fsActiveTopics.add(name); btn.classList.add('on'); }
+  renderFormulas();
+}
+
+function filterFormulas(q) { renderFormulas(q); }
+
+function renderFormulas(search='') {
+  const el = document.getElementById('fs-content');
+  if (!el) return;
+  const q = search.toLowerCase();
+  const filtered = FORMULAS.filter(f => {
+    const topicMatch = fsActiveTopics.size === 0 || fsActiveTopics.has(f.topic);
+    const searchMatch = !q || f.name.toLowerCase().includes(q) || f.formula.toLowerCase().includes(q) || f.topic.toLowerCase().includes(q);
+    return topicMatch && searchMatch;
+  });
+  if (!filtered.length) { el.innerHTML = '<div style="text-align:center;padding:40px;color:var(--muted)">No formulas match your filter.</div>'; return; }
+  const grouped = {};
+  filtered.forEach(f => { if (!grouped[f.topic]) grouped[f.topic]=[]; grouped[f.topic].push(f); });
+  el.innerHTML = Object.entries(grouped).map(([topic, fmls]) => {
+    const t = CUR.find(c=>c.name===topic);
+    return `<div style="margin-bottom:24px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+        <div style="width:12px;height:12px;border-radius:50%;background:${t?.color||'#4338ca'}"></div>
+        <span style="font-weight:900;font-size:.9rem;color:var(--indigo)">${topic}</span>
+        <span style="font-size:.68rem;font-weight:700;background:var(--lav);color:var(--indigo);padding:2px 8px;border-radius:99px;border:1px solid #c7d2fe">${fmls.length} formulas</span>
+      </div>
+      <div class="fs-grid">
+        ${fmls.map((f,i) => {
+          const fid = topic+i;
+          const starred = S.starredFormulas && S.starredFormulas.has(fid);
+          return `<div class="fs-card" style="border-left-color:${f.color}">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between">
+              <div>
+                <div class="fs-topic">${topic}</div>
+                <div class="fs-name">${f.name}</div>
+              </div>
+              <span class="fs-star" onclick="starFormula('${fid}',this)">${starred?'⭐':'☆'}</span>
+            </div>
+            <div class="fs-formula">${f.formula}</div>
+            <div class="fs-vars"><strong>Variables:</strong> ${f.vars}</div>
+            <div class="fs-example"><strong>Example:</strong> ${f.example}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function starFormula(id, el) {
+  if (!S.starredFormulas) S.starredFormulas = new Set();
+  if (S.starredFormulas.has(id)) { S.starredFormulas.delete(id); el.textContent='☆'; }
+  else { S.starredFormulas.add(id); el.textContent='⭐'; }
+  saveState();
+}
+
+function expandFormulas() { fsActiveTopics.clear(); document.querySelectorAll('.fs-topic-btn').forEach(b=>b.classList.remove('on')); renderFormulas(); }
+
+// ═══════════════════════════════════════════════════════════════
+// PROGRESS / HISTORY PAGE
+// ═══════════════════════════════════════════════════════════════
+let histTab = 'overview';
+
+function showHistTab(tab, btn) {
+  histTab = tab;
+  document.querySelectorAll('.hist-tab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderHistContent();
+}
+
+function renderHistPage() {
+  // Streak
+  const streak = S.streak || {count:1};
+  document.getElementById('streak-area').innerHTML = `
+    <div class="streak-banner">
+      <div class="streak-num">${streak.count}🔥</div>
+      <div><div class="streak-text">Day Streak</div><div class="streak-sub">Keep studying daily to maintain it</div></div>
+      <div style="margin-left:auto;text-align:right">
+        <div style="font-size:.72rem;font-weight:700;color:#92400e">${S.timerTotal||0} min total study time</div>
+        <div style="font-size:.68rem;color:#b45309;margin-top:2px">${(S.sessionLog||[]).length} sessions logged</div>
+      </div>
+    </div>`;
+
+  // Stats row
+  const total = S.totalA, correct = S.totalC, acc = total ? Math.round(correct/total*100) : 0;
+  document.getElementById('perf-stats').innerHTML = `
+    <div class="ps-card"><div class="ps-num">${total}</div><div class="ps-lbl">Questions</div></div>
+    <div class="ps-card"><div class="ps-num" style="color:var(--green)">${correct}</div><div class="ps-lbl">Correct</div></div>
+    <div class="ps-card"><div class="ps-num" style="color:${acc>=70?'var(--green)':'var(--red)'}">${acc}%</div><div class="ps-lbl">Accuracy</div></div>
+    <div class="ps-card"><div class="ps-num">${S.completed.size}</div><div class="ps-lbl">Subtopics Done</div></div>`;
+
+  renderHistContent();
+}
+
+function renderHistContent() {
+  const el = document.getElementById('hist-content');
+  if (histTab === 'overview') {
+    // Bar chart of topic performance
+    const bars = CUR.map((t,i) => {
+      const st = S.topicStats[i];
+      const pct = st.a ? Math.round(st.c/st.a*100) : 0;
+      const height = pct;
+      return `<div class="bc-bar-wrap" title="${t.name}: ${pct}%">
+        <div class="bc-bar-inner">
+          <div class="bc-bar-fill" style="height:${height}%;background:${t.color}">
+            ${pct>0?`<span class="bc-bar-val">${pct}%</span>`:''}
+          </div>
+        </div>
+        <div class="bc-bar-label">${t.short}</div>
+      </div>`;
+    }).join('');
+
+    // Radar-style topic health
+    const totalSubs = CUR.reduce((a,t)=>a+t.subs.length,0);
+    el.innerHTML = `
+      <div class="chart-card">
+        <div class="chart-title">Topic Performance (% Correct)</div>
+        <div class="bar-chart">${bars}</div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Curriculum Coverage</div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+          ${CUR.map((t,i) => {
+            const done = t.subs.filter((_,si)=>S.completed.has(i+'-'+si)).length;
+            const pct = Math.round(done/t.subs.length*100);
+            return `<div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+                <span style="font-size:.75rem;font-weight:700">${t.short}</span>
+                <span style="font-size:.72rem;color:var(--muted)">${done}/${t.subs.length}</span>
+              </div>
+              <div style="background:var(--border);border-radius:99px;height:6px">
+                <div style="width:${pct}%;height:6px;border-radius:99px;background:${t.color};transition:width .5s"></div>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+  } else if (histTab === 'sessions') {
+    const logs = (S.sessionLog||[]).slice().reverse();
+    el.innerHTML = logs.length ? logs.map(s => `
+      <div class="session-card">
+        <div class="sess-row">
+          <div><div class="sess-date">${new Date(s.date).toLocaleDateString()}</div>
+            <div class="sess-meta">${s.topic} · ${new Date(s.date).toLocaleTimeString()}</div></div>
+          <div class="sess-score">${s.mins} min</div>
+        </div>
+      </div>`) .join('') :
+      '<div style="text-align:center;padding:40px;color:var(--muted)">No sessions yet. Use the study timer to track your sessions!</div>';
+  } else if (histTab === 'wrong') {
+    const wrongs = (S.wrongAnswers||[]).slice(0,30);
+    el.innerHTML = wrongs.length ? wrongs.map((w,i) => `
+      <div class="wrong-q-card">
+        <div class="wrong-q-meta">
+          <span class="qtag qt-topic">${w.topic}</span>
+          <span style="font-size:.68rem;color:var(--muted)">${w.date}</span>
+        </div>
+        <div class="wrong-q-stem">${esc2(w.question)}</div>
+        <div class="wrong-ans-row">
+          <div class="wrong-your">❌ Your answer: ${w.options?.[w.your_answer]?.replace(/^[A-D]\.\s*/,'') || 'N/A'}</div>
+          <div class="wrong-correct">✅ Correct: ${w.options?.[w.correct_index]?.replace(/^[A-D]\.\s*/,'') || 'N/A'}</div>
+        </div>
+        <div class="wrong-exp">${esc2(w.explanation||'')}</div>
+      </div>`).join('') :
+      '<div style="text-align:center;padding:40px;color:var(--muted)">No wrong answers recorded yet. Great work! 🎉</div>';
+  } else if (histTab === 'notes') {
+    const notes = S.notes||[];
+    el.innerHTML = notes.length ? `
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">
+        ${notes.map((n,i)=>`<div style="background:var(--white);border-radius:12px;padding:14px;border:1.5px solid var(--border);border-left:4px solid var(--teal)">
+          <div style="font-size:.84rem;line-height:1.6;color:var(--ink2)">${esc2(n.text)}</div>
+          <div style="font-size:.65rem;color:var(--muted);margin-top:8px">📌 ${esc2(n.tag)} · ${n.date}</div>
+          <button onclick="deleteNote(${i})" style="margin-top:6px;padding:2px 8px;border-radius:99px;border:1px solid #fca5a5;background:#fef2f2;color:var(--red);font-size:.65rem;font-weight:700;cursor:pointer;font-family:inherit">✕ Delete</button>
+        </div>`).join('')}
+      </div>` :
+      '<div style="text-align:center;padding:40px;color:var(--muted)">No notes yet. Use the 📝 button to add notes while studying!</div>';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// TOAST NOTIFICATIONS
+// ═══════════════════════════════════════════════════════════════
+function showToast(msg, dur=3000) {
+  const existing = document.getElementById('toast-el');
+  if (existing) existing.remove();
+  const el = document.createElement('div');
+  el.id = 'toast-el';
+  el.style.cssText = 'position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--indigo);color:#fff;padding:10px 20px;border-radius:99px;font-size:.8rem;font-weight:700;z-index:9999;box-shadow:0 4px 20px rgba(67,56,202,.3);animation:fadeInUp .25s ease;font-family:"Bricolage Grotesque",sans-serif';
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), dur);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// STREAK TRACKING
+// ═══════════════════════════════════════════════════════════════
+function updateStreak() {
+  if (!S.streak) S.streak = {count:1, lastDate: new Date().toDateString()};
+  const today = new Date().toDateString();
+  if (S.streak.lastDate === today) return;
+  const yesterday = new Date(Date.now()-86400000).toDateString();
+  if (S.streak.lastDate === yesterday) S.streak.count++;
+  else S.streak.count = 1;
+  S.streak.lastDate = today;
+  saveState();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// OVERRIDE goPg TO ADD PERSISTENCE + NEW PAGES
+// ═══════════════════════════════════════════════════════════════
+// goPg and answerQ overrides removed — logic merged into originals
+
+// ═══════════════════════════════════════════════════════════════
+// BOOT SEQUENCE
+// ═══════════════════════════════════════════════════════════════
+
+
+
+// ═══════════════════════════════════════════════════════════════
+// BULK NOTE GENERATION
+// ═══════════════════════════════════════════════════════════════
+
+// fetchReadContent MUST be defined first so bulkGenerateAll can call it
+
+// BULK GENERATE — parallel, reliable, no confirm() dialog
+let bulkRunning = false, bulkCancelled = false;
+
+async function bulkGenerateAll() {
+  if (bulkRunning) { showToast('Already running…'); return; }
+
+  const total = CUR.reduce((a, t) => a + t.subs.length, 0);
+  const cached = Object.keys(S.readCache).length;
+  const remaining = total - cached;
+
+  if (remaining === 0) { showToast('✅ All 70 notes already generated!'); return; }
+
+  const wrap = document.getElementById('bulk-wrap');
+  const btn  = document.getElementById('bulk-gen-btn');
+  if (!wrap || !btn) return;
+
+  // Show inline confirm — no browser confirm() which is blocked in iframes
+  wrap.style.display = 'block';
+  wrap.innerHTML = `
+    <div style="background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;
+      padding:12px;margin-bottom:8px;font-size:.76rem;color:#78350f;line-height:1.6">
+      <strong>Generate all ${remaining} remaining notes?</strong><br>
+      Runs ${Math.min(remaining, 5)} requests at a time. Keep this tab open.
+    </div>
+    <div style="display:flex;gap:7px">
+      <button onclick="startBulkConfirmed()"
+        style="flex:1;padding:8px;border-radius:8px;border:none;
+        background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;
+        font-weight:800;font-size:.78rem;cursor:pointer;font-family:inherit">
+        ✅ Yes, Generate All ${remaining}
+      </button>
+      <button onclick="document.getElementById('bulk-wrap').style.display='none'"
+        style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);
+        background:var(--white);font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit">
+        Cancel
+      </button>
+    </div>`;
+}
+
+async function startBulkConfirmed() {
+  if (bulkRunning) return;
+  bulkRunning   = true;
+  bulkCancelled = false;
+
+  const total = CUR.reduce((a, t) => a + t.subs.length, 0);
+  const btn   = document.getElementById('bulk-gen-btn');
+  const wrap  = document.getElementById('bulk-wrap');
+
+  if (btn)  { btn.disabled = true; btn.style.opacity = '0.5'; btn.textContent = '⏳ Generating…'; }
+
+  // Render progress UI
+  if (wrap) {
+    wrap.style.display = 'block';
+    wrap.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+        <span id="bulk-status" style="font-size:.7rem;font-weight:800;color:var(--muted)">Starting…</span>
+        <span id="bulk-count"  style="font-size:.7rem;font-weight:800;color:var(--indigo)">0 / ${total}</span>
+      </div>
+      <div style="background:var(--border);border-radius:99px;height:8px">
+        <div id="bulk-bar" style="height:8px;border-radius:99px;width:0%;
+          background:linear-gradient(90deg,var(--indigo),var(--violet));transition:width .3s"></div>
+      </div>
+      <div id="bulk-current" style="font-size:.67rem;color:var(--muted);margin-top:5px;
+        min-height:1.2em">Building queue…</div>
+      <div id="bulk-pills" style="margin-top:7px;display:flex;gap:4px;flex-wrap:wrap"></div>
+      <button onclick="cancelBulk()"
+        style="margin-top:9px;width:100%;padding:5px;border-radius:8px;
+        border:1.5px solid #fca5a5;background:#fef2f2;font-size:.7rem;font-weight:700;
+        cursor:pointer;color:var(--red);font-family:inherit">✕ Stop Generation</button>`;
+  }
+
+  // Build ordered queue — skip already-cached
+  const queue = [];
+  CUR.forEach((t, ti) => {
+    t.subs.forEach((s, si) => {
+      if (!S.readCache[ti + '-' + si]) queue.push({ ti, si, t, s, key: ti + '-' + si });
+    });
+  });
+
+  // Init topic pills
+  const pillsEl = document.getElementById('bulk-pills');
+  if (pillsEl) {
+    pillsEl.innerHTML = CUR.map((t, ti) => {
+      const done = t.subs.every((_, si) => S.readCache[ti + '-' + si]);
+      return `<span id="bpill-${ti}" style="padding:2px 8px;border-radius:99px;
+        border:1px solid ${done ? '#bbf7d0' : 'var(--border)'};font-size:.62rem;font-weight:700;
+        background:${done ? '#f0fdf4' : 'var(--white)'};
+        color:${done ? 'var(--green)' : 'var(--muted)'}">
+        ${done ? '✓ ' : ''}${t.short}</span>`;
+    }).join('');
+  }
+
+  let done    = total - queue.length;  // already cached count
+  let failed  = 0;
+  const BATCH = 5;  // 5 parallel requests per batch
+
+  function ui() {
+    const pct = Math.round(done / total * 100);
+    const bar  = document.getElementById('bulk-bar');
+    const cnt  = document.getElementById('bulk-count');
+    const stat = document.getElementById('bulk-status');
+    if (bar)  bar.style.width  = pct + '%';
+    if (cnt)  cnt.textContent  = done + ' / ' + total;
+    if (stat) stat.textContent = pct + '% complete' + (failed ? ' · ' + failed + ' failed' : '');
+  }
+
+  async function fetchOne(item) {
+    if (bulkCancelled) return;
+    const { ti, si, t, s, key } = item;
+    const cur = document.getElementById('bulk-current');
+    if (cur) cur.textContent = '📝 ' + t.short + ' › ' + s.n;
+    try {
+      const html = await fetchReadContent(t, s);
+      S.readCache[key] = html;
+      done++;
+      ui();
+      // Turn topic pill green when all its subs are done
+      if (t.subs.every((_, ssi) => S.readCache[ti + '-' + ssi])) {
+        const pill = document.getElementById('bpill-' + ti);
+        if (pill) {
+          pill.style.cssText += ';background:#f0fdf4;color:var(--green);border-color:#bbf7d0';
+          pill.textContent = '✓ ' + t.short;
+        }
+      }
+    } catch (e) {
+      failed++;
+      console.warn('Failed:', s.n, e.message);
+      ui();
+    }
+  }
+
+  // Process in batches of BATCH, save every batch
+  for (let i = 0; i < queue.length; i += BATCH) {
+    if (bulkCancelled) break;
+    const batch = queue.slice(i, i + BATCH);
+    await Promise.all(batch.map(fetchOne));
+    saveReadCache();  // persist after every batch
+    buildSb();        // refresh sidebar checkmarks
+    // Brief pause between batches to avoid rate limits
+    if (!bulkCancelled && i + BATCH < queue.length) {
+      await new Promise(r => setTimeout(r, 300));
+    }
+  }
+
+  bulkRunning = false;
+  saveState();
+
+  if (btn) { btn.disabled = false; btn.style.opacity = '1'; }
+
+  if (bulkCancelled) {
+    const left = total - done;
+    if (btn) btn.textContent = '⚡ Resume (' + left + ' left)';
+    const stat = document.getElementById('bulk-status');
+    if (stat) stat.textContent = 'Stopped — ' + done + ' saved';
+    showToast('Stopped. ' + done + ' notes saved. Click Resume to continue.', 4000);
+  } else {
+    if (btn) btn.textContent = '✅ All ' + done + ' Notes Ready';
+    const cur  = document.getElementById('bulk-current');
+    if (cur)  cur.textContent = failed
+      ? failed + ' failed — click those subtopics individually to retry'
+      : '✅ All done! Click any subtopic in the sidebar to read.';
+    renderCC();
+    showToast('🎉 All ' + done + ' notes generated and saved!', 6000);
+  }
+}
+
+function cancelBulk() { bulkCancelled = true; bulkRunning = false; }
+
+// BOOT
+(function boot() {
+  loadState();
+  loadReadCache();
+  updateExamPill();
+  updateStreak();
+  renderCC();
+  buildSb();
+  buildQuickGrid();
+  renderDrillPage();
+  document.getElementById('mock-content').innerHTML =
+    `<div style="padding:60px 20px;text-align:center">
+      <div style="font-size:3rem;margin-bottom:10px">📋</div>
+      <h3 style="font-size:1rem;font-weight:900;color:var(--indigo)">Mock Exam</h3>
+      <p style="font-size:.82rem;color:var(--muted);margin:8px auto 20px;max-width:380px">
+        Click the Mock Exam tab to configure and start your timed practice test.</p>
+    </div>`;
+  setInterval(saveState, 60000);
+  const name = S.userProfile?.name;
+  if (name) setTimeout(() => showToast('Welcome back, ' + name + '! 🎓'), 600);
+})();
+
+
+// ═══════════════════════════════════════════════════════════════
+// EXPORT / IMPORT — cross-device data portability
+// ═══════════════════════════════════════════════════════════════
+function exportData() {
+  try {
+    // Collect main state
+    const main = localStorage.getItem(STORAGE_KEY) || '{}';
+    const mainData = JSON.parse(main);
+
+    // Collect all note caches
+    const notes = {};
+    CUR.forEach((t, ti) => {
+      const raw = localStorage.getItem(STORAGE_KEY + '_notes_' + ti);
+      if (raw) notes[ti] = JSON.parse(raw);
+    });
+
+    const exportObj = {
+      version: 2,
+      exportedAt: new Date().toISOString(),
+      platform: 'CFA PrepEngine Level I',
+      state: mainData,
+      readCache: notes,
+    };
+
+    const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href     = url;
+    a.download = 'cfa-prep-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+    URL.revokeObjectURL(url);
+
+    const noteCount = Object.values(notes).reduce((sum, t) => sum + Object.keys(t).length, 0);
+    showToast('✅ Exported: progress + ' + noteCount + ' generated notes', 4000);
+  } catch (e) {
+    showToast('⚠️ Export failed: ' + e.message);
+  }
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const obj = JSON.parse(e.target.result);
+
+      if (!obj.state && !obj.readCache) {
+        showToast('⚠️ Invalid backup file'); return;
+      }
+
+      // Restore main state
+      if (obj.state) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(obj.state));
+      }
+
+      // Restore read cache
+      if (obj.readCache) {
+        Object.entries(obj.readCache).forEach(([ti, topicCache]) => {
+          localStorage.setItem(STORAGE_KEY + '_notes_' + ti, JSON.stringify(topicCache));
+        });
+      }
+
+      // Reload everything
+      loadState();
+      loadReadCache();
+      updateExamPill();
+      updateStreak();
+      renderCC();
+      buildSb();
+
+      const noteCount = obj.readCache
+        ? Object.values(obj.readCache).reduce((sum, t) => sum + Object.keys(t).length, 0)
+        : 0;
+      showToast('✅ Imported! ' + noteCount + ' notes + all progress restored', 5000);
+    } catch (err) {
+      showToast('⚠️ Import failed — invalid file');
+    }
+  };
+  reader.readAsText(file);
+  // Reset input so same file can be re-imported
+  event.target.value = '';
+}
+
+</script>
+
+<!-- ONBOARDING MODAL -->
+<div class="modal-overlay" id="onboard-modal">
+  <div class="modal">
+    <div class="modal-hd">
+      <h2>Welcome to CFA PrepEngine 🎓</h2>
+      <p>Let's personalise your study plan. Takes 30 seconds.</p>
+    </div>
+    <div class="modal-body">
+      <div class="ob-progress" id="ob-prog">
+        <div class="ob-prog-dot current"></div>
+        <div class="ob-prog-dot"></div>
+        <div class="ob-prog-dot"></div>
+      </div>
+      <div class="ob-step active" id="ob-1">
+        <div class="ob-label">Your Name</div>
+        <input class="ob-inp" id="ob-name" placeholder="e.g. Arjun" type="text">
+        <div class="ob-label">Target Exam Date</div>
+        <input class="ob-date-inp" id="ob-date" type="date" style="width:100%;margin-bottom:16px">
+      </div>
+      <div class="ob-step" id="ob-2">
+        <div class="ob-label">Current Level</div>
+        <div class="level-opts">
+          <div class="level-opt selected" data-level="beginner" onclick="selLevel(this)"><div class="lo-icon">🌱</div><div class="lo-title">Beginner</div><div class="lo-desc">Just starting</div></div>
+          <div class="level-opt" data-level="intermediate" onclick="selLevel(this)"><div class="lo-icon">📈</div><div class="lo-title">Intermediate</div><div class="lo-desc">Studied some material</div></div>
+          <div class="level-opt" data-level="advanced" onclick="selLevel(this)"><div class="lo-icon">🏆</div><div class="lo-title">Advanced</div><div class="lo-desc">Know most concepts</div></div>
+          <div class="level-opt" data-level="retaker" onclick="selLevel(this)"><div class="lo-icon">🔄</div><div class="lo-title">Retaker</div><div class="lo-desc">Failed before</div></div>
+        </div>
+      </div>
+      <div class="ob-step" id="ob-3">
+        <div class="ob-label">Daily Study Goal</div>
+        <div class="goal-opts">
+          <div class="goal-opt" data-goal="30" onclick="selGoal(this)">⏱ 30 min/day — Light study</div>
+          <div class="goal-opt selected" data-goal="60" onclick="selGoal(this)">⏱ 1 hour/day — Steady progress</div>
+          <div class="goal-opt" data-goal="120" onclick="selGoal(this)">⏱ 2 hours/day — Intensive prep</div>
+          <div class="goal-opt" data-goal="180" onclick="selGoal(this)">⏱ 3+ hours/day — Full commitment</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-gh" id="ob-back-btn" onclick="obBack()" style="visibility:hidden">← Back</button>
+      <button class="btn btn-pr" id="ob-next-btn" onclick="obNext()">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- EXAM DATE MODAL -->
+<div class="modal-overlay hidden" id="exam-modal">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-hd"><h2>📅 Exam Countdown</h2><p>We'll show days remaining and adjust daily targets.</p></div>
+    <div class="modal-body">
+      <div class="ob-label">Your CFA Level I Exam Date</div>
+      <input class="ob-date-inp" id="exam-date-inp" type="date" style="width:100%;margin-bottom:12px" oninput="previewDays()">
+      <div id="days-preview" style="text-align:center;font-size:.9rem;font-weight:700;color:var(--indigo);padding:10px 0"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-gh" onclick="closeModal('exam-modal')">Cancel</button>
+      <button class="btn btn-pr" onclick="saveExamDate()">Save Date</button>
+    </div>
+  </div>
+</div>
+
+<!-- STUDY TIMER (floating) -->
+<div class="study-timer" id="study-timer">
+  <div class="st-label">📚 Study Session</div>
+  <div class="st-time" id="st-display">0:00</div>
+  <div class="st-controls">
+    <button class="st-btn" id="st-toggle-btn" onclick="toggleTimer()">▶ Start</button>
+    <button class="st-btn" onclick="resetTimer()">↺ Reset</button>
+  </div>
+  <div class="st-sessions" id="st-sessions">0 min today</div>
+</div>
+
+<!-- NOTES BUTTON + PANEL -->
+<button class="note-btn" onclick="toggleNotes()" title="My Notes">📝</button>
+<div class="note-panel closed" id="note-panel">
+  <div class="note-hd">
+    <span>📝 Study Notes</span>
+    <button onclick="toggleNotes()" style="background:none;border:none;color:#fff;cursor:pointer;font-size:1rem;padding:0">✕</button>
+  </div>
+  <div class="note-list" id="note-list"><div style="padding:12px;font-size:.78rem;color:var(--muted);text-align:center">No notes yet. Add one below!</div></div>
+  <div class="note-inp-row">
+    <textarea class="note-ta" id="note-ta" placeholder="Add note (current topic auto-tagged)…"></textarea>
+    <button class="note-save" onclick="saveNote()">Save</button>
+  </div>
+</div>
+
+<!-- FLASHCARDS PAGE -->
+<div class="pg" id="pg-flashcard"><div class="fc-pg">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+    <div><div style="font-size:1.15rem;font-weight:900;color:var(--indigo)">🃏 Flashcards</div>
+      <div style="font-size:.75rem;color:var(--muted)">Spaced repetition · Click to flip · Rate difficulty to schedule next review</div></div>
+    <button class="btn btn-pr" onclick="genFlashcards()">⚡ Generate Deck</button>
+  </div>
+  <div class="fc-controls">
+    <select class="fc-topic-sel" id="fc-topic-sel"></select>
+    <select class="fc-topic-sel" id="fc-type-sel">
+      <option value="concept">Concept Cards</option>
+      <option value="formula">Formula Cards</option>
+      <option value="compare">Comparison Cards</option>
+      <option value="mixed">Mixed</option>
+    </select>
+    <div class="fc-deck-info" id="fc-deck-info">No deck loaded</div>
+  </div>
+  <div id="fc-area">
+    <div style="text-align:center;padding:60px 20px">
+      <div style="font-size:3rem;margin-bottom:12px">🃏</div>
+      <h3 style="font-size:1rem;font-weight:900;color:var(--indigo);margin-bottom:6px">Flashcard Deck</h3>
+      <p style="font-size:.82rem;color:var(--muted);max-width:380px;margin:0 auto 20px;line-height:1.6">Select a topic and click Generate. Hard cards come back sooner — easy ones space out.</p>
+      <button class="btn btn-pr" onclick="genFlashcards()">⚡ Generate Deck</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- FORMULA SHEET PAGE -->
+<div class="pg" id="pg-fsheet"><div class="fsheet-pg">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+    <div><div style="font-size:1.15rem;font-weight:900;color:var(--indigo)">📐 Formula Sheet</div>
+      <div style="font-size:.75rem;color:var(--muted)">All CFA Level I formulas with variable definitions & worked examples</div></div>
+    <div style="display:flex;gap:7px">
+      <button class="btn btn-gh" onclick="window.print()">🖨 Print</button>
+    </div>
+  </div>
+  <div class="fsheet-controls">
+    <input class="fsheet-inp" id="fs-search" placeholder="🔍  Search formulas…" oninput="filterFormulas(this.value)">
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:8px" id="fs-topic-btns"></div>
+  </div>
+  <div id="fs-content" style="margin-top:16px"></div>
+</div></div>
+
+<!-- PROGRESS / HISTORY PAGE -->
+<div class="pg" id="pg-hist"><div class="hist-pg">
+  <div style="font-size:1.15rem;font-weight:900;color:var(--indigo);margin-bottom:16px">📊 Performance & Progress</div>
+  <div id="streak-area"></div>
+  <div class="perf-stats-row" id="perf-stats"></div>
+  <div class="hist-tabs">
+    <button class="hist-tab on" onclick="showHistTab('overview',this)">Overview</button>
+    <button class="hist-tab" onclick="showHistTab('sessions',this)">Sessions</button>
+    <button class="hist-tab" onclick="showHistTab('wrong',this)">Wrong Answer Review</button>
+    <button class="hist-tab" onclick="showHistTab('notes',this)">Notes</button>
+  </div>
+  <div id="hist-content"></div>
+</div></div>
+</body>
+</html>
